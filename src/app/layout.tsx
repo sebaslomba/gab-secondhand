@@ -8,6 +8,7 @@ import { ProductSheet } from "@/components/ProductSheet";
 import { CartSheet } from "@/components/CartSheet";
 import { Toast } from "@/components/Toast";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
+import { Estadisticas } from "@/components/Estadisticas";
 import { DESCRIPCION, NOMBRE, SITIO, compartir } from "@/lib/sitio";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "600", "800"], variable: "--font-bricolage" });
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <ProductSheet />
           <CartSheet />
           <Toast />
+          <Estadisticas />
         </StoreProvider>
       </body>
     </html>

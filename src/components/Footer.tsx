@@ -22,11 +22,11 @@ export function Footer() {
       {path !== "/politicas" && <div className="wrap policies" aria-labelledby="pol-t">
         <h3 id="pol-t">Cómo trabajamos</h3>
         <ul>
-          {POLITICAS.map(p => (
+          {POLITICAS.filter(p => p.id !== "privacidad").map(p => (
             <li key={p.id}><Link href={`/politicas#${p.id}`}><b>{p.t}</b><span>{p.resumen}</span></Link></li>
           ))}
         </ul>
-        <Link href="/politicas" className="policies-more">Ver todas las políticas</Link>
+        <Link href="/politicas" className="policies-more">Ver todas las políticas y privacidad</Link>
       </div>}
     </footer>
   );

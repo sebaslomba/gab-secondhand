@@ -45,4 +45,15 @@ export const POLITICAS: { id: string; t: string; resumen: string; detalle: strin
       "Antes de pagar podés pedir más fotos, medidas o detalles del estado de la prenda. Te respondemos todo por WhatsApp.",
     ],
   },
+  {
+    id: "privacidad",
+    t: "Privacidad",
+    resumen: "No pedimos datos en la web. Tu carrito queda solo en tu celular.",
+    detalle: [
+      "La web no te pide nombre, teléfono ni dirección. Esos datos los compartís vos con Gab por WhatsApp, y solo se usan para tu pedido y tu envío.",
+      "Tu carrito y la zona de envío que elegís quedan guardados en tu propio navegador, para que no los pierdas si cerrás la página.",
+      "Contamos las visitas de forma anónima, sin cookies, para saber cuánta gente entra a la tienda.",
+      "No vendemos ni compartimos tus datos con nadie.",
+    ],
+  },
 ];
