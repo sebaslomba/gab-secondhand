@@ -5,6 +5,8 @@ export type Prenda = {
   col: string; bg: string; st: Estado; cond: string; cost: number; fotos?: string[];
   // Precio antes de la oferta: si es mayor que p, la prenda está en oferta.
   pa?: number;
+  // Descripción opcional que carga Gab desde el panel.
+  desc?: string;
 };
 
 export const WHATSAPP = "595972217237";
@@ -65,7 +67,7 @@ export const ZONAS_ENVIO: { z: string; m: number }[] = [
 export type FilaCatalogo = {
   id: string; titulo: string; marca: string; talle: string; precio: number; categoria: string;
   condicion: string; dibujo: string; color: string; fondo: string; estado: "disponible" | "reservada" | "vendida"; fotos?: string[] | null;
-  precio_antes?: number | null;
+  precio_antes?: number | null; descripcion?: string | null;
 };
 export const DIBUJO_POR_CATEGORIA: Record<string, Prenda["g"]> = {
   Remeras: "tee", Vestidos: "dress", Pantalones: "jeans", Polleras: "skirt", Abrigos: "jacket", Shorts: "skirt",
@@ -76,7 +78,7 @@ export const CONDICIONES = ["Como nuevo", "Muy buen estado", "Buen estado"];
 export const deFila = (f: FilaCatalogo): Prenda => ({
   id: f.id, t: f.titulo, b: f.marca, s: f.talle, p: f.precio, c: f.categoria,
   g: (["tee", "dress", "jeans", "jacket", "skirt", "sweater"].includes(f.dibujo) ? f.dibujo : DIBUJO_POR_CATEGORIA[f.categoria] ?? "tee") as Prenda["g"],
-  col: f.color, bg: f.fondo, st: ESTADO_DE_DB[f.estado], cond: f.condicion, cost: 0, fotos: f.fotos ?? [], pa: f.precio_antes ?? undefined,
+  col: f.color, bg: f.fondo, st: ESTADO_DE_DB[f.estado], cond: f.condicion, cost: 0, fotos: f.fotos ?? [], pa: f.precio_antes ?? undefined, desc: f.descripcion?.trim() || undefined,
 });
 
 export const enOferta = (it: Prenda) => !!it.pa && it.pa > it.p;

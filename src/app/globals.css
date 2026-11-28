@@ -227,6 +227,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .facts span{background:rgba(62,39,35,.06);border-radius:999px;padding:5px 12px;font-size:13px}
 .sheet .price{font-size:44px}
+.s-desc{margin:14px 0 0;font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;max-width:52ch}
+.new-item textarea{resize:vertical;min-height:80px;line-height:1.45}
 .s-foot{display:flex;gap:10px;padding:12px max(20px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
 .s-foot .cta,.s-foot .cta.ghost{margin-top:0}
 .s-foot .ghost{flex:0 0 34%}
@@ -433,8 +435,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .order-act .cta{flex:1}
 .new-item{display:grid;gap:14px;padding:4px 18px 20px}
 .new-item label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.new-item input,.new-item select{font:inherit;font-weight:400;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);min-width:0}
-.new-item input:focus,.new-item select:focus{outline:none;border-color:var(--petal-ink)}
+.new-item input,.new-item select,.new-item textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);min-width:0}
+.new-item input:focus,.new-item select:focus,.new-item textarea:focus{outline:none;border-color:var(--petal-ink)}
 .new-item .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .login{grid-template-columns:minmax(0,1fr)}
 .login input{width:100%;min-width:0;box-sizing:border-box}
@@ -644,7 +646,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .ed-x:active{transform:scale(.92)}
 .sheet.ed .s-body{flex:1;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));overscroll-behavior:contain}
 .sheet.ed .new-item{max-width:640px;margin:0 auto;padding:18px 0 0;gap:16px}
-.sheet.ed .new-item input,.sheet.ed .new-item select{background:var(--surface)}
+.sheet.ed .new-item input,.sheet.ed .new-item select,.sheet.ed .new-item textarea{background:var(--surface)}
 .sheet.ed .order-act{position:sticky;bottom:0;margin:4px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,rgba(245,240,230,0),var(--bg) 22%)}
 .sheet.ed .order-act .cta{margin-top:0}
 .sheet.ed .order-act .ghost{flex:0 0 34%}

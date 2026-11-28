@@ -47,6 +47,7 @@ export function ProductSheet() {
                   <h3 id="s-title">{shown.t}</h3>
                   <div className="facts"><span>{shown.b}</span><span>Talle {shown.s}</span><span>{shown.cond}</span><span>{shown.id}</span></div>
                   <div className="price"><small>Gs.</small>{gs(shown.p)}{enOferta(shown) && <s className="was">{gs(shown.pa!)}</s>}</div>
+                  {shown.desc && <p className="s-desc">{shown.desc}</p>}
                   {shown.st === "ho" && !mine && (
                     <p className="demo-note" style={{ textAlign: "left" }}>Otra persona la reservó. Si no se confirma el pago, vuelve a estar disponible.</p>
                   )}
