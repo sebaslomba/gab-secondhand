@@ -9,8 +9,8 @@ export function ProductCard({ it, index, animate }: { it: Prenda; index: number;
   const [lab, cls] = ESTADO_LABEL[it.st];
   const sold = it.st === "so";
   const oferta = enOferta(it);
-  // Un solo listón por tarjeta: vendida pesa más que reservada, y reservada más que oferta.
-  const liston = sold ? ["Vendida", "sold"] : it.st === "ho" ? ["Reservada", "hold"] : oferta ? ["Oferta", "sale"] : null;
+  // Vendida lleva la pincelada rosa; el listón queda para reservada u oferta.
+  const liston = sold ? null : it.st === "ho" ? ["Reservada", "hold"] : oferta ? ["Oferta", "sale"] : null;
   const classes = ["card", "glass", sold && "is-sold", it.st === "ho" && "is-hold", oferta && !sold && "is-sale", animate && "enter"].filter(Boolean).join(" ");
   return (
     <button className={classes} style={{ ["--i" as string]: Math.min(index, 12) }} onClick={() => !sold && open(it.id)}
@@ -19,6 +19,7 @@ export function ProductCard({ it, index, animate }: { it: Prenda; index: number;
       <div className="ph" style={{ ["--tint" as string]: it.bg }}>
         <Garment it={it} />
         {inCart(it.id) && !sold && <span className="incart">En tu carrito</span>}
+        <div className="stamp" aria-hidden><i /><span>Vendida</span></div>
       </div>
       <div className="info">
         <div className="top"><span className="brand">{it.b}</span><span className="state"><i className={`dot ${cls}`} />{lab}</span></div>
