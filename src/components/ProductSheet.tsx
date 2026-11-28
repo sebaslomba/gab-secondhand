@@ -22,6 +22,20 @@ export function ProductSheet() {
   const added = !!shown && inCart(shown.id);
   const [lab, cls] = mine ? ["Reservada para vos", "hold"] : ESTADO_LABEL[shown?.st ?? "av"];
 
+  // Link propio de la prenda: en el celular abre el menú de compartir (WhatsApp, Instagram…), en la compu lo copia.
+  const compartir = async () => {
+    if (!shown) return;
+    const url = `${location.origin}/prenda/${shown.id}`;
+    const data = { title: `${shown.t} · Gab Secondhand`, text: `${shown.t}, talle ${shown.s}, Gs. ${gs(shown.p)}`, url };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(url);
+      toast("Link copiado. Pegalo donde quieras.");
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") toast(url);
+    }
+  };
+
   const agregar = () => {
     if (!shown) return;
     addToCart(shown.id);
@@ -47,6 +61,10 @@ export function ProductSheet() {
                   <h3 id="s-title">{shown.t}</h3>
                   <div className="facts"><span>{shown.b}</span><span>Talle {shown.s}</span><span>{shown.cond}</span><span>{shown.id}</span></div>
                   <div className="price"><small>Gs.</small>{gs(shown.p)}{enOferta(shown) && <s className="was">{gs(shown.pa!)}</s>}</div>
+                  <button type="button" className="share-btn" onClick={compartir}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+                    Compartir
+                  </button>
                   {shown.desc && (
                     <div className="s-desc"><h4>Descripción</h4><p>{shown.desc}</p></div>
                   )}

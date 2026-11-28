@@ -736,3 +736,14 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
   .fe-tip{grid-column:1;grid-row:3}
   .fe-ctrls{grid-column:2;grid-row:1/4;overflow:visible}
 }
+
+/* Página no encontrada (404) */
+.notfound{padding-block:72px 96px}
+.notfound p{max-width:46ch;font-size:18px;line-height:1.5;color:var(--muted);margin:20px 0 28px}
+.notfound-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.notfound-acciones a:not(.big-cta){color:var(--fg);font-weight:600;text-underline-offset:4px}
+
+/* Botón Compartir en la ficha */
+.share-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s var(--ios),background .2s}
+.share-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share-btn:hover{background:var(--chip)} .share-btn:active{transform:scale(.97)}

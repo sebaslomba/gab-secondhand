@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { POLITICAS } from "@/lib/politicas";
 import { waLink } from "@/lib/data";
+import { compartir } from "@/lib/sitio";
 
 export const metadata: Metadata = {
   title: "Cómo trabajamos · Gab Secondhand",
   description: "Pedidos, pagos, envíos y devoluciones en Gab Secondhand.",
+  alternates: { canonical: "/politicas" },
+  ...compartir("Cómo trabajamos · Gab Secondhand", "Pedidos, pagos, envíos y devoluciones en Gab Secondhand."),
 };
 
 export default function Politicas() {

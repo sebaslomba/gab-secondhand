@@ -8,14 +8,18 @@ import { ProductSheet } from "@/components/ProductSheet";
 import { CartSheet } from "@/components/CartSheet";
 import { Toast } from "@/components/Toast";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
+import { DESCRIPCION, NOMBRE, SITIO, compartir } from "@/lib/sitio";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "600", "800"], variable: "--font-bricolage" });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter" });
 const kaushan = Kaushan_Script({ subsets: ["latin"], weight: "400", variable: "--font-kaushan" });
 
 export const metadata: Metadata = {
-  title: "Gab Secondhand",
-  description: "Ropa de segunda mano de la mejor calidad, con envíos seguros. Cada prenda es única.",
+  metadataBase: new URL(SITIO),
+  title: NOMBRE,
+  description: DESCRIPCION,
+  alternates: { canonical: "/" },
+  ...compartir(`${NOMBRE} · Ropa de segunda mano`, DESCRIPCION),
   icons: {
     icon: [
       { url: "/gab-icon.png?v=2", type: "image/png", sizes: "32x32" },
