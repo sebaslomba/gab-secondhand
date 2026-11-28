@@ -227,7 +227,9 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .facts span{background:rgba(62,39,35,.06);border-radius:999px;padding:5px 12px;font-size:13px}
 .sheet .price{font-size:44px}
-.s-desc{margin:14px 0 0;font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;max-width:52ch}
+.s-desc{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line);max-width:52ch}
+.s-desc h4{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.s-desc p{margin:0;font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
 .new-item textarea{resize:vertical;min-height:80px;line-height:1.45}
 .s-foot{display:flex;gap:10px;padding:12px max(20px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
 .s-foot .cta,.s-foot .cta.ghost{margin-top:0}
