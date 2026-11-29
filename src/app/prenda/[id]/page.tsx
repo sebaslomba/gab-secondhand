@@ -28,9 +28,13 @@ export default async function Prenda({ params }: Props) {
   const datos = {
     "@context": "https://schema.org", "@type": "Product", name: it.t, sku: it.id,
     brand: it.b ? { "@type": "Brand", name: it.b } : undefined, category: it.c, description: it.desc,
-    image: it.fotos?.length ? it.fotos : undefined, itemCondition: "https://schema.org/UsedCondition",
+    image: it.fotos?.length ? it.fotos : [`${SITIO}/og.jpg`], itemCondition: "https://schema.org/UsedCondition",
     offers: {
       "@type": "Offer", price: it.p, priceCurrency: "PYG", url: `${SITIO}/prenda/${it.id}`,
+      itemCondition: "https://schema.org/UsedCondition", seller: { "@type": "Organization", name: NOMBRE },
+      // Sin cambios ni devoluciones; envíos solo dentro de Paraguay (ver /politicas).
+      hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "PY", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" },
+      shippingDetails: { "@type": "OfferShippingDetails", shippingDestination: { "@type": "DefinedRegion", addressCountry: "PY" } },
       availability: it.st === "av" ? "https://schema.org/InStock" : it.st === "ho" ? "https://schema.org/LimitedAvailability" : "https://schema.org/SoldOut",
     },
   };

@@ -33,7 +33,7 @@ export function TiendaVista() {
       <section className="wrap shop" id="catalogo" ref={head}>
         <div className="shop-head">
           <div>
-            <h2 className="rise">{!filtered ? "Recién llegadas" : `${cat === "Todo" ? "Todo" : cat}${size ? `, talle ${size}` : ""}`}</h2>
+            <h1 className="rise">{!filtered ? "Recién llegadas" : `${cat === "Todo" ? "Todo" : cat}${size ? `, talle ${size}` : ""}`}</h1>
             <p className="result rise" style={{ ["--d" as string]: 1 }}>{!filtered ? "Tocá una prenda para verla de cerca y sumarla al carrito." : `${n} ${n === 1 ? "prenda disponible" : "prendas disponibles"}`}</p>
           </div>
         </div>

@@ -67,6 +67,8 @@ export function CartSheet() {
     setEnviando(true);
     // La pestaña se abre ya, dentro del toque: si se abre después de esperar, Safari la bloquea.
     const w = window.open("", "_blank");
+    if (w) w.opener = null; // WhatsApp no puede tocar esta pestaña
+
     const r = await reserveCart(zona);
     setEnviando(false);
     if (r.ok) {
@@ -75,6 +77,7 @@ export function CartSheet() {
       return;
     }
     w?.close();
+    if (r.limite) { toast("Mandaste varios pedidos seguidos. Esperá unos minutos o escribinos por WhatsApp.", "hold"); return; }
     if (r.error) { toast("No pudimos confirmar tus prendas. Revisá tu conexión y probá de nuevo.", "hold"); return; }
     const nombres = lines.filter(p => r.ids.includes(p.id)).map(p => `“${p.t}”`);
     toast(nombres.length === 1
@@ -92,7 +95,7 @@ export function CartSheet() {
   return (
     <>
       <div className={`scrim${cartOpen ? " open" : ""}`} onClick={closeCart} />
-      <div className={`sheet cart${cartOpen ? " open" : ""}`} role="dialog" aria-modal="true" aria-labelledby="c-title" aria-hidden={!cartOpen}>
+      <div className={`sheet cart${cartOpen ? " open" : ""}`} role="dialog" aria-modal="true" aria-labelledby="c-title" aria-hidden={!cartOpen} inert={!cartOpen}>
         <div className="s-body">
           <div className="grabber" />
           <div className="cart-head">

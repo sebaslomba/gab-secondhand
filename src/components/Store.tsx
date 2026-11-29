@@ -28,15 +28,16 @@ type Ctx = {
 };
 export type Reserva =
   | { ok: true; ids: string[]; codigo?: string }
-  | { ok: false; ids: string[]; error?: boolean };
+  | { ok: false; ids: string[]; error?: boolean; limite?: boolean };
 
 const StoreCtx = createContext<Ctx | null>(null);
 const KEY = "gab-carrito";
 const RESERVA_MS = RESERVA_MIN * 60 * 1000;
 
-export function StoreProvider({ children }: { children: React.ReactNode }) {
-  // Con base de datos se arranca vacío (sin mostrar las prendas de ejemplo) hasta que llega el catálogo.
-  const [items, setItems] = useState<Prenda[]>(process.env.NEXT_PUBLIC_SUPABASE_URL ? [] : PRENDAS);
+export function StoreProvider({ children, inicial }: { children: React.ReactNode; inicial?: FilaCatalogo[] | null }) {
+  // El servidor ya manda el catálogo en el HTML (Google lo ve y la tienda aparece sin esperar).
+  // Sin eso, con base de datos se arranca vacío (sin mostrar las prendas de ejemplo) hasta que llega.
+  const [items, setItems] = useState<Prenda[]>(() => inicial ? inicial.map(deFila) : process.env.NEXT_PUBLIC_SUPABASE_URL ? [] : PRENDAS);
   const [openId, setOpenId] = useState<string | null>(null);
   const [toastMsg, setToast] = useState<Ctx["toastMsg"]>(null);
   const [cart, setCart] = useState<string[]>([]);
@@ -44,7 +45,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   // "db": los estados vienen del servidor. "local": todavía sin base, todo vive en este navegador.
-  const modo = useRef<"db" | "local">("local");
+  const modo = useRef<"db" | "local">(inicial ? "db" : "local");
+  const conInicial = useRef(!!inicial);
   const reservedRef = useRef<Ctx["reserved"]>(null);
   useEffect(() => { reservedRef.current = reserved; }, [reserved]);
   const t = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -71,7 +73,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
   // Al entrar y cada vez que la persona vuelve a la pestaña, se actualizan los estados.
   useEffect(() => {
-    queueMicrotask(() => { void sync(); });
+    if (!conInicial.current) queueMicrotask(() => { void sync(); });
     const v = () => { if (document.visibilityState === "visible") void sync(); };
     document.addEventListener("visibilitychange", v);
     return () => document.removeEventListener("visibilitychange", v);
@@ -158,6 +160,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (prev) setReserved(p => (p ? { ...p, ids: p.ids.filter(id => !no.some(y => y.id === id)) } : p));
         return { ok: false, ids: no.map(y => y.id) };
       }
+      if (r.status === 429) return { ok: false, ids: [], error: true, limite: true };
     } catch { /* abajo */ }
     return { ok: false, ids: [], error: true };
   }, [cart, items, sync]);

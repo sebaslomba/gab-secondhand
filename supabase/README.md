@@ -19,3 +19,8 @@ Sin esas variables, la web sigue funcionando como antes (estados guardados en ca
 2. Authentication → Users → Add user → el email de Gab (y el tuyo para probar).
 3. SQL Editor: `insert into admins select id from auth.users where email in ('email-de-gab@...');`
 4. Opcional, para que el email traiga código además del link: Authentication → Email Templates → Magic Link, agregar `{{ .Token }}` al texto.
+
+## Seguridad (antes de lanzar)
+
+- Correr `seguridad.sql`: frena las reservas en masa (5 pedidos cada 10 min y 20 por día por conexión), limita las fotos a imágenes de hasta 5 MB y cierra permisos de las tablas privadas.
+- Authentication → Sign In / Providers → Email: desactivar **Allow new users to sign up** (las cuentas admin se crean a mano).

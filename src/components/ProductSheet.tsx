@@ -46,7 +46,7 @@ export function ProductSheet() {
   return (
     <>
       <div className={`scrim${isOpen ? " open" : ""}`} onClick={close} />
-      <div className={`sheet${isOpen ? " open" : ""}`} role="dialog" aria-modal="true" aria-labelledby="s-title" aria-hidden={!isOpen}>
+      <div className={`sheet${isOpen ? " open" : ""}`} role="dialog" aria-modal="true" aria-labelledby="s-title" aria-hidden={!isOpen} inert={!isOpen}>
         {shown && (
           <>
             <div className="s-body">

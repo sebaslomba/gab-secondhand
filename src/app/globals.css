@@ -95,7 +95,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 /* Filters */
 .shop{padding-block:24px 56px}
 .shop-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
-.shop-head h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;font-weight:800}
+.shop-head h1,.shop-head h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;font-weight:800}
 .shop-head p{margin:4px 0 0;color:var(--muted)}
 .seg{position:relative;display:inline-flex;background:var(--chip);border-radius:12px;padding:3px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
@@ -159,7 +159,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .card.enter{animation:enter .6s var(--ios) both;animation-delay:calc(var(--d0,0ms) + var(--i,0)*55ms)}
 .rise{animation:enter .6s var(--ios) both;animation-delay:calc(var(--d,0)*80ms)}
 @keyframes enter{from{opacity:0;transform:translateY(18px) scale(.97)}}
-.shop-head h2{transition:opacity .25s}
+.shop-head h1,.shop-head h2{transition:opacity .25s}
 .result{font-variant-numeric:tabular-nums}
 /* Admin login */
 .login{max-width:380px;margin:40px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;display:grid;gap:14px;box-shadow:var(--shadow)}

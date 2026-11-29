@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { db, dbLista, type EstadoDb } from "@/lib/db";
 import { RESERVA_MIN, ZONAS_ENVIO } from "@/lib/data";
@@ -14,6 +15,16 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Reserva todo el carrito de una vez, o nada si alguna prenda ya no está libre.
 export async function POST(req: Request) {
   if (!dbLista) return NextResponse.json({ modo: "local" }, { status: 503 });
+  // Solo se aceptan pedidos que salen de la propia tienda (no de otra web ni de un script con otro origen).
+  const origen = req.headers.get("origin");
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  const hostOrigen = (() => { try { return origen ? new URL(origen).host : null; } catch { return "x"; } })();
+  if (hostOrigen && host && hostOrigen !== host) return NextResponse.json({ error: "origen" }, { status: 403 });
+  // Freno a las reservas en masa: pocas por conexión cada 10 minutos (ver supabase/seguridad.sql).
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "sin-ip";
+  const huella = createHash("sha256").update(`gab:${ip}`).digest("hex").slice(0, 32);
+  const lim = await db("rpc/permitir_reserva", { method: "POST", body: JSON.stringify({ p_ip: huella }) });
+  if (lim.ok && (await lim.json()) === false) return NextResponse.json({ error: "limite" }, { status: 429 });
   let b: Body;
   try { b = await req.json(); } catch { return NextResponse.json({ error: "json" }, { status: 400 }); }
 
