@@ -747,3 +747,23 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .share-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s var(--ios),background .2s}
 .share-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .share-btn:hover{background:var(--chip)} .share-btn:active{transform:scale(.97)}
+
+/* Recordatorios por WhatsApp y reservas fuera de la web */
+.env-rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 18px 12px;padding:10px 12px;border-radius:14px;background:rgba(244,201,214,.22)}
+.env-rec.urge{background:#F8EDB8}
+.env-rec>span{display:grid;flex:1 1 160px;font-size:14px}
+.env-rec small{color:var(--muted);font-size:12.5px}
+.env-rec input{flex:1 1 170px;min-width:0;font:inherit;font-size:14px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
+.env-wa{border:0;border-radius:999px;padding:9px 16px;min-height:40px;background:#25D366;color:#0B3D1E;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.env-wa:disabled{opacity:.45;cursor:default}
+.env-manual{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:16px 18px 6px;font-size:14px;color:var(--muted)}
+.env-manual span{flex:1 1 220px}
+.env-manual .cta{margin:0;width:auto;padding-inline:18px}
+.env-elegir{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:260px;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px;padding:6px}
+.env-elegir label{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:400;padding:6px;border-radius:10px;cursor:pointer}
+.env-elegir label:has(input:checked){background:rgba(244,201,214,.35)}
+.new-item .env-elegir input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--petal-ink)}
+.env-elegir .thumbph{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.env-elegir .thumbph svg{width:70%}
+.env-elegir small{display:block;color:var(--muted);font-size:12px}
+.env-elegir .empty-row{padding:10px}

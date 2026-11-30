@@ -24,3 +24,7 @@ Sin esas variables, la web sigue funcionando como antes (estados guardados en ca
 
 - Correr `seguridad.sql`: frena las reservas en masa (5 pedidos cada 10 min y 20 por día por conexión), limita las fotos a imágenes de hasta 5 MB y cierra permisos de las tablas privadas.
 - Authentication → Sign In / Providers → Email: desactivar **Allow new users to sign up** (las cuentas admin se crean a mano).
+
+## Recordatorios por WhatsApp
+
+- Correr `recordatorios.sql` (después de `envios.sql` y `estado-envio.sql`). Agrega el WhatsApp de la clienta, la fecha de confirmación (desde ahí corren las 3 semanas), el último recordatorio y `pedido_manual` para cargar ventas hechas fuera de la web.

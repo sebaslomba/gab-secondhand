@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { gs, type Prenda } from "@/lib/data";
+import { gs, ZONAS_ENVIO, type Prenda } from "@/lib/data";
 import { Garment } from "@/components/Garment";
 import { useStore } from "@/components/Store";
 import { Segmented } from "@/components/Segmented";
@@ -11,6 +11,7 @@ export type PedidoEnvio = {
   pago?: "pendiente" | "pagado"; envio_fecha?: string | null; envio_metodo?: "delivery" | "courier" | null;
   enviado?: boolean; etiquetas?: string[]; cliente?: string; nota?: string; direccion?: string;
   envio_estado?: EstadoEnvio | null;
+  telefono?: string; confirmado_en?: string | null; recordado_en?: string | null; origen?: string;
 };
 export type EstadoEnvio = "reservado" | "pendiente" | "enviado" | "entregado";
 // Los cuatro pasos de un envío, en orden, cada uno con su color pastel. No hay retiro: todo sale por envío.
@@ -36,6 +37,35 @@ const deIso = (s: string) => new Date(`${s}T12:00`);
 export const quien = (p: { cliente?: string; codigo: string }) => p.cliente?.trim() || `Pedido #${p.codigo}`;
 const METODO: Record<string, string> = { delivery: "Delivery propio", courier: "Courier" };
 
+// Días que se guardan las prendas de un pedido confirmado hasta coordinar el envío (ver politicas.ts).
+export const DIAS_GUARDA = 21;
+// Días que le quedan a la reserva, contando desde que se confirmó la venta.
+export const diasQuedan = (p: PedidoEnvio) => {
+  const desde = new Date(p.confirmado_en ?? p.creado).getTime();
+  return Math.ceil((desde + DIAS_GUARDA * 864e5 - Date.now()) / 864e5);
+};
+// Número para wa.me: solo dígitos y con el 595 de Paraguay si Gab lo anotó como 0981… o 981…
+export const waNumero = (tel?: string) => {
+  let d = (tel ?? "").replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("0")) d = `595${d.slice(1)}`;
+  else if (d.length === 9 && d.startsWith("9")) d = `595${d}`;
+  return d.length >= 9 ? d : "";
+};
+const lista = (xs: string[]) => xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`;
+export function mensajeRecordatorio(p: PedidoEnvio, nombres: Map<string, string>) {
+  const nombre = p.cliente?.trim().split(/\s+/)[0];
+  const ropa = p.prendas.map(id => nombres.get(id) ?? id);
+  const que = ropa.length === 1 ? `reservada tu prenda: ${ropa[0]}` : `reservadas tus prendas: ${lista(ropa)}`;
+  const n = diasQuedan(p);
+  const plazo = n > 1 ? `Te quedan ${n} días para coordinar el envío.` : n === 1 ? "Mañana vence el plazo para coordinar el envío." : "Ya se cumplió el plazo de 3 semanas para coordinar el envío.";
+  return `Hola${nombre ? ` ${nombre}` : ""}, ¿qué tal? 😊 Tenés ${que} en Gab Secondhand. ${plazo} ¿Querés que lo coordinemos ahora? Pasame tu dirección y el día que te queda bien.`;
+}
+const haceDias = (iso: string) => {
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5);
+  return d <= 0 ? "hoy" : d === 1 ? "ayer" : `hace ${d} días`;
+};
+
 function nombreDia(s: string) {
   const hoy = hoyIso();
   const man = iso(new Date(Date.now() + 864e5));
@@ -54,6 +84,7 @@ export function Envios({ pedidos, nombres, prendas, onCambio }: {
   const [etiquetas, setEtiquetas] = useState<Etiqueta[] | null>([]);
   const [sinEnvio, setSinEnvio] = useState<Set<string>>(new Set());
   const [editando, setEditando] = useState<PedidoEnvio | null>(null);
+  const [cargando, setCargando] = useState(false);
   // Cambio de estado al instante en pantalla, mientras se guarda en la base.
   const [cambios, setCambios] = useState<Record<string, EstadoEnvio>>({});
   const conEstado = pedidos.some(p => "envio_estado" in p);
@@ -71,21 +102,36 @@ export function Envios({ pedidos, nombres, prendas, onCambio }: {
     setCambios(c => { const n = { ...c }; delete n[p.id]; return n; });
   };
 
+  const anotar = async (id: string, datos: Partial<PedidoEnvio>) => {
+    await sb.from("pedidos").update(datos).eq("id", id);
+    await onCambio();
+  };
   const guardar = async (p: PedidoEnvio, datos: Partial<PedidoEnvio>, ok: string) => {
     const { error } = await sb.from("pedidos").update(datos).eq("id", p.id);
     toast(error ? ("direccion" in datos ? "No se pudo guardar. ¿Ya corriste direccion.sql en Supabase?" : "No se pudo guardar. Probá de nuevo.") : ok, error ? "hold" : "");
     await onCambio();
   };
 
+  // Abre WhatsApp con el mensaje armado y anota la fecha del aviso.
+  const conTelefono = pedidos.some(p => "telefono" in p);
+  const recordar = (p: PedidoEnvio, tel?: string) => {
+    const num = waNumero(tel ?? p.telefono);
+    if (!num) { toast("Anotá el WhatsApp de la clienta primero.", "hold"); return; }
+    window.open(`https://wa.me/${num}?text=${encodeURIComponent(mensajeRecordatorio(p, nombres))}`, "_blank", "noopener");
+    const nuevoTel = tel !== undefined && tel.trim() !== (p.telefono ?? "") ? { telefono: tel.trim() } : {};
+    void anotar(p.id, { recordado_en: new Date().toISOString(), ...nuevoTel });
+  };
   const cargar = useCallback(async () => {
+    const cli = supabase()!;
     const [e, d] = await Promise.all([
-      sb.from("etiquetas").select("id, nombre, color").order("creada"),
-      sb.from("dias_sin_envio").select("fecha"),
+      cli.from("etiquetas").select("id, nombre, color").order("creada"),
+      cli.from("dias_sin_envio").select("fecha"),
     ]);
     setEtiquetas(e.error ? null : (e.data as Etiqueta[]));
     if (d.data) setSinEnvio(new Set(d.data.map((x: { fecha: string }) => x.fecha)));
-  }, [sb]);
+  }, []);
   useEffect(() => { queueMicrotask(() => { void cargar(); }); }, [cargar]);
+
 
   const confirmados = pedidos.filter(p => p.estado === "confirmado")
     .map(p => cambios[p.id] ? { ...p, envio_estado: cambios[p.id], enviado: cambios[p.id] === "entregado" } : p);
@@ -111,6 +157,7 @@ export function Envios({ pedidos, nombres, prendas, onCambio }: {
   const sinPagar = porEnviar.filter(p => p.pago !== "pagado").length;
   const tarjeta = (p: PedidoEnvio) => <TarjetaPedido key={p.id} p={p} nombres={nombres} porId={porId} prendas={prendas}
     onAbrir={() => setEditando(p)} onEstado={e => void cambiarEstado(p, e)}
+    onRecordar={conTelefono ? tel => recordar(p, tel) : () => toast("Falta correr supabase/recordatorios.sql en Supabase.", "hold")}
     onDireccion={(q, dir) => guardar(q, { direccion: dir.trim() }, dir.trim() ? "Dirección guardada" : "Dirección borrada")}
     onDia={dia => void guardar(p, { envio_fecha: dia || null }, dia ? `Envío: ${nombreDia(dia)}` : "Sin día de envío")} />;
 
@@ -129,6 +176,10 @@ export function Envios({ pedidos, nombres, prendas, onCambio }: {
       <div className="env-vista" key={vista}>
       {vista === "Por enviar" && (
         <section className="panel">
+          <div className="env-manual">
+            <span>¿Vendiste por Instagram o WhatsApp? Cargala acá y también le llegan los recordatorios.</span>
+            <button type="button" className="cta ghost" onClick={() => conTelefono ? setCargando(true) : toast("Falta correr supabase/recordatorios.sql en Supabase.", "hold")}>+ Reserva fuera de la web</button>
+          </div>
           {porEnviar.length === 0 && <p className="empty-row" style={{ paddingTop: 18 }}>No hay envíos por preparar. Cuando confirmes un pedido, aparece acá.</p>}
           {[...grupos].map(([dia, lista]) => (
             <div key={dia || "sin"}>
@@ -176,6 +227,17 @@ export function Envios({ pedidos, nombres, prendas, onCambio }: {
           )}
         </div>
       </div>
+
+      <div className={`scrim${cargando ? " open" : ""}`} onClick={() => setCargando(false)} />
+      <div className={`sheet${cargando ? " open" : ""}`} role="dialog" aria-modal="true" aria-label="Reserva fuera de la web" aria-hidden={!cargando}>
+        <div className="s-body">
+          <div className="grabber" />
+          {cargando && (
+            <ReservaManual prendas={prendas} onCerrar={() => setCargando(false)}
+              onListo={async msg => { setCargando(false); toast(msg); await onCambio(); }} />
+          )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -209,8 +271,9 @@ export function Direccion({ p, onGuardar }: { p: PedidoEnvio; onGuardar: (p: Ped
   );
 }
 
-function TarjetaPedido({ p, nombres, porId, prendas, onAbrir, onEstado, onDireccion, onDia }: {
+function TarjetaPedido({ p, nombres, porId, prendas, onAbrir, onEstado, onDireccion, onDia, onRecordar }: {
   p: PedidoEnvio; nombres: Map<string, string>; porId: Map<string, Etiqueta>; prendas: Map<string, Prenda>; onAbrir: () => void;
+  onRecordar: (tel?: string) => void;
   onEstado: (e: EstadoEnvio) => void; onDireccion: (p: PedidoEnvio, dir: string) => Promise<void>; onDia: (dia: string) => void;
 }) {
   const [abierto, setAbierto] = useState(false);
@@ -234,6 +297,7 @@ function TarjetaPedido({ p, nombres, porId, prendas, onAbrir, onEstado, onDirecc
       </span>
       {p.nota && <small className="env-nota">{p.nota}</small>}
     </button>
+    {est === "reservado" && <Recordar p={p} onRecordar={onRecordar} />}
     <button type="button" className="env-ver" aria-expanded={abierto} onClick={() => setAbierto(a => !a)}>
       {abierto ? "Ocultar detalle" : "Ver prendas y dirección"}<i aria-hidden="true">›</i>
     </button>
@@ -262,6 +326,97 @@ function TarjetaPedido({ p, nombres, porId, prendas, onAbrir, onEstado, onDirecc
   );
 }
 
+// Plazo de la reserva y botón para mandarle el recordatorio por WhatsApp.
+function Recordar({ p, onRecordar }: { p: PedidoEnvio; onRecordar: (tel?: string) => void }) {
+  const [tel, setTel] = useState("");
+  const n = diasQuedan(p);
+  const tiene = !!waNumero(p.telefono);
+  return (
+    <div className={`env-rec${n <= 3 ? " urge" : ""}`}>
+      <span>
+        <b>{n > 1 ? `Quedan ${n} días` : n === 1 ? "Queda 1 día" : "Venció el plazo de 3 semanas"}</b>
+        <small>{p.recordado_en ? `Último recordatorio ${haceDias(p.recordado_en)}` : "Todavía no le recordaste"}</small>
+      </span>
+      {!tiene && <input type="tel" inputMode="tel" value={tel} placeholder="WhatsApp, ej: 0981 123 456" aria-label="WhatsApp de la clienta" onChange={e => setTel(e.target.value)} />}
+      <button type="button" className="env-wa" disabled={!tiene && !waNumero(tel)} onClick={() => onRecordar(tiene ? undefined : tel)}>Recordar por WhatsApp</button>
+    </div>
+  );
+}
+
+// Venta hecha fuera de la web: Gab elige las prendas y anota a la clienta. Queda en "Reservado" con el mismo plazo.
+function ReservaManual({ prendas, onCerrar, onListo }: {
+  prendas: Map<string, Prenda>; onCerrar: () => void; onListo: (msg: string) => Promise<void>;
+}) {
+  const sb = supabase()!;
+  const [busca, setBusca] = useState("");
+  const [elegidas, setElegidas] = useState<Set<string>>(new Set());
+  const [f, setF] = useState({ cliente: "", telefono: "", zona: "", pago: "Pendiente de pago" });
+  const [guardando, setGuardando] = useState(false);
+  const [error, setError] = useState("");
+  const libres = [...prendas.values()].filter(x => x.st === "av");
+  const sinAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const palabras = sinAcento(busca).split(/\s+/).filter(Boolean);
+  const vistas = libres.filter(x => elegidas.has(x.id) || palabras.every(w => sinAcento(`${x.t} ${x.b} ${x.s} ${x.id}`).includes(w))).slice(0, 40);
+  const envio = ZONAS_ENVIO.find(z => z.z === f.zona)?.m ?? 0;
+  const total = libres.filter(x => elegidas.has(x.id)).reduce((a, x) => a + x.p, 0) + envio;
+
+  const guardar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!elegidas.size) { setError("Elegí al menos una prenda."); return; }
+    setGuardando(true); setError("");
+    const { data, error } = await sb.rpc("pedido_manual", {
+      p_ids: [...elegidas], p_cliente: f.cliente.trim(), p_telefono: f.telefono.trim(), p_zona: f.zona, p_envio: envio,
+      p_pago: f.pago === "Pagado" ? "pagado" : "pendiente",
+    });
+    setGuardando(false);
+    if (error) { setError("No se pudo guardar. ¿Ya corriste recordatorios.sql en Supabase?"); return; }
+    if (!(data as { ok: boolean }).ok) { setError("Alguna prenda ya no está disponible. Actualizá y probá de nuevo."); return; }
+    await onListo(`${f.cliente.trim() || "Reserva"}: guardada en Reservado`);
+  };
+
+  return (
+    <>
+      <h3>Reserva fuera de la web</h3>
+      <form className="new-item env-form" onSubmit={guardar}>
+        <div className="two">
+          <label>Nombre de la clienta<input required value={f.cliente} placeholder="Como la tengas guardada" onChange={e => setF(x => ({ ...x, cliente: e.target.value }))} /></label>
+          <label>WhatsApp<input type="tel" inputMode="tel" value={f.telefono} placeholder="Ej: 0981 123 456" onChange={e => setF(x => ({ ...x, telefono: e.target.value }))} /></label>
+        </div>
+        <label>Prendas<input type="search" value={busca} placeholder="Buscá por nombre, marca, talle o código" onChange={e => setBusca(e.target.value)} /></label>
+        <ul className="order-items env-elegir">
+          {vistas.length === 0 && <li className="empty-row">No hay prendas a la venta con eso.</li>}
+          {vistas.map(it => {
+            const on = elegidas.has(it.id);
+            return (
+              <li key={it.id}>
+                <label>
+                  <input type="checkbox" checked={on} onChange={() => setElegidas(s => { const n = new Set(s); if (on) n.delete(it.id); else n.add(it.id); return n; })} />
+                  <div className="thumbph ph" style={{ ["--tint" as string]: it.bg }}><Garment it={it} /></div>
+                  <span>{it.t}<small>{it.id} · Talle {it.s}</small></span>
+                  <span>Gs. {gs(it.p)}</span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        <label>Zona de envío
+          <select value={f.zona} onChange={e => setF(x => ({ ...x, zona: e.target.value }))}>
+            <option value="">Sin definir</option>
+            {ZONAS_ENVIO.map(z => <option key={z.z} value={z.z}>{z.z} · Gs. {gs(z.m)}</option>)}
+          </select>
+        </label>
+        <div className="field-seg">Pago<Segmented label="Pago" options={["Pendiente de pago", "Pagado"]} value={f.pago} onChange={v => setF(x => ({ ...x, pago: v }))} /></div>
+        <p className="order-sum">{elegidas.size} {elegidas.size === 1 ? "prenda" : "prendas"} · <b>Total Gs. {gs(total)}</b></p>
+        {error && <p className="form-err" role="alert">{error}</p>}
+        <div className="order-act">
+          <button type="button" className="cta ghost" onClick={onCerrar}>Cerrar</button>
+          <button type="submit" className="cta" disabled={guardando || !elegidas.size}>{guardando ? "Guardando…" : "Guardar reserva"}</button>
+        </div>
+      </form>
+    </>
+  );
+}
+
 function EditorEnvio({ p, etiquetas, sinEnvio, nombres, onCerrar, onListo, onEtiquetas }: {
   p: PedidoEnvio; etiquetas: Etiqueta[]; sinEnvio: Set<string>; nombres: Map<string, string>;
   onCerrar: () => void; onListo: (msg: string) => Promise<void>; onEtiquetas: () => Promise<void>;
@@ -280,7 +435,7 @@ function EditorEnvio({ p, etiquetas, sinEnvio, nombres, onCerrar, onListo, onEti
   const [f, setF] = useState({
     pago: p.pago === "pagado" ? "Pagado" : "Pendiente de pago",
     metodo: p.envio_metodo ? METODO[p.envio_metodo] : "Sin definir",
-    fecha: p.envio_fecha ?? "", cliente: p.cliente ?? "", nota: p.nota ?? "",
+    fecha: p.envio_fecha ?? "", cliente: p.cliente ?? "", nota: p.nota ?? "", telefono: p.telefono ?? "",
     etiquetas: new Set(p.etiquetas ?? []),
   });
   const [guardando, setGuardando] = useState(false);
@@ -292,6 +447,7 @@ function EditorEnvio({ p, etiquetas, sinEnvio, nombres, onCerrar, onListo, onEti
     const { error } = await sb.from("pedidos").update({
       pago: f.pago === "Pagado" ? "pagado" : "pendiente", envio_metodo: metodo, envio_fecha: f.fecha || null,
       cliente: f.cliente.trim(), nota: f.nota.trim(), etiquetas: [...f.etiquetas], enviado,
+      ...("telefono" in p ? { telefono: f.telefono.trim() } : {}),
       ...("envio_estado" in p ? { envio_estado: enviado ? "entregado" : (estadoDe(p) === "entregado" ? "enviado" : estadoDe(p)) } : {}),
     }).eq("id", p.id);
     setGuardando(false);
@@ -344,6 +500,7 @@ function EditorEnvio({ p, etiquetas, sinEnvio, nombres, onCerrar, onListo, onEti
             </div>
           )}
         </div>
+        {"telefono" in p && <label>WhatsApp de la clienta<input type="tel" inputMode="tel" value={f.telefono} placeholder="Ej: 0981 123 456" onChange={e => setF(x => ({ ...x, telefono: e.target.value }))} /></label>}
         <label>Nota<input value={f.nota} placeholder="Ej: dirección, horario, referencia" onChange={e => setF(x => ({ ...x, nota: e.target.value }))} /></label>
         {error && <p className="form-err" role="alert">{error}</p>}
         <div className="order-act">
