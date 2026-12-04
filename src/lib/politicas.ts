@@ -17,11 +17,10 @@ export const POLITICAS: { id: string; t: string; resumen: string; detalle: strin
     t: "Pagos",
     resumen: "Por transferencia, dentro de los 10 minutos. El pedido se cierra recién con el pago.",
     detalle: [
-      "Pagás por transferencia o con el QR que Gab te manda desde la app del banco. No usamos pasarelas de pago.",
+      "Pagás por transferencia.",
       "Cuando Gab te pasa los datos de pago, tenés 10 minutos para pagar. Si no, el pedido se cancela y las prendas vuelven a la tienda.",
       "La prenda es tuya recién cuando el pago se acredita y Gab lo confirma.",
       "Mandanos el comprobante por el mismo chat de WhatsApp.",
-      "No emitimos factura.",
     ],
   },
   {
