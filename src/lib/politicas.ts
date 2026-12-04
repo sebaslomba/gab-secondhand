@@ -28,7 +28,7 @@ export const POLITICAS: { id: string; t: string; resumen: string; detalle: strin
     t: "Envíos",
     resumen: "Envío propio en Gran Asunción, siempre después del pago.",
     detalle: [
-      "El envío sale recién después de confirmado el pago.",
+      "Envíos de lunes a sábado, agendando con un día de anticipación.",
       "En Asunción y Gran Asunción el envío es propio. No usamos apps de delivery ni mensajería de terceros. El costo depende de tu zona y lo ves en el carrito.",
       "Al interior enviamos por Multienvíos. Ese costo se cotiza aparte y Gab te lo pasa por WhatsApp.",
       "Si ya pagaste y todavía no podés recibir el envío, guardamos tus prendas hasta 3 semanas.",
