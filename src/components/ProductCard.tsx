@@ -15,7 +15,7 @@ export function ProductCard({ it, index, animate }: { it: Prenda; index: number;
   return (
     <button className={classes} style={{ ["--i" as string]: Math.min(index, 12) }} onClick={() => !sold && open(it.id)}
       aria-disabled={sold || undefined}
-      aria-label={`${it.t}, talle ${it.s}, ${gs(it.p)} guaraníes, ${oferta && !sold ? "en oferta, " : ""}${lab}`}>
+      aria-label={`${it.t}, ${it.sinTalle ? "" : `talle ${it.s}, `}${gs(it.p)} guaraníes, ${oferta && !sold ? "en oferta, " : ""}${lab}`}>
       <div className="ph" style={{ ["--tint" as string]: it.bg }}>
         <Garment it={it} />
         {inCart(it.id) && !sold && <span className="incart">En tu carrito</span>}
@@ -23,7 +23,7 @@ export function ProductCard({ it, index, animate }: { it: Prenda; index: number;
       </div>
       <div className="info">
         <div className="top"><span className="brand">{it.b}</span><span className="state"><i className={`dot ${cls}`} />{lab}</span></div>
-        <div className="title-row"><h3>{it.t}</h3><span className="size-chip">Talle {it.s}</span></div>
+        <div className="title-row"><h3>{it.t}</h3>{!it.sinTalle && <span className="size-chip">Talle {it.s}</span>}</div>
         <div className="price"><small>Gs.</small>{gs(it.p)}{oferta && <s className="was">{gs(it.pa!)}</s>}</div>
       </div>
       {liston && <div className={`ribbon ${liston[1]}`} aria-hidden><span>{liston[0]}</span></div>}

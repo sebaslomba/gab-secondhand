@@ -7,6 +7,8 @@ export type Prenda = {
   pa?: number;
   // Descripción opcional que carga Gab desde el panel.
   desc?: string;
+  // true = el talle no se muestra en las tarjetas (en la ficha se ve siempre).
+  sinTalle?: boolean;
 };
 
 export const WHATSAPP = "595972217237";
@@ -67,7 +69,7 @@ export const ZONAS_ENVIO: { z: string; m: number }[] = [
 export type FilaCatalogo = {
   id: string; titulo: string; marca: string; talle: string; precio: number; categoria: string;
   condicion: string; dibujo: string; color: string; fondo: string; estado: "disponible" | "reservada" | "vendida"; fotos?: string[] | null;
-  precio_antes?: number | null; descripcion?: string | null;
+  precio_antes?: number | null; descripcion?: string | null; mostrar_talle?: boolean | null;
 };
 export const DIBUJO_POR_CATEGORIA: Record<string, Prenda["g"]> = {
   Remeras: "tee", Vestidos: "dress", Pantalones: "jeans", Polleras: "skirt", Abrigos: "jacket", Shorts: "skirt",
@@ -79,6 +81,7 @@ export const deFila = (f: FilaCatalogo): Prenda => ({
   id: f.id, t: f.titulo, b: f.marca, s: f.talle, p: f.precio, c: f.categoria,
   g: (["tee", "dress", "jeans", "jacket", "skirt", "sweater"].includes(f.dibujo) ? f.dibujo : DIBUJO_POR_CATEGORIA[f.categoria] ?? "tee") as Prenda["g"],
   col: f.color, bg: f.fondo, st: ESTADO_DE_DB[f.estado], cond: f.condicion, cost: 0, fotos: f.fotos ?? [], pa: f.precio_antes ?? undefined, desc: f.descripcion?.trim() || undefined,
+  sinTalle: f.mostrar_talle === false || undefined,
 });
 
 export const enOferta = (it: Prenda) => !!it.pa && it.pa > it.p;

@@ -18,7 +18,7 @@ import { Direccion, Envios, PrendasPedido, quien, type PedidoEnvio } from "@/com
 type FilaPrenda = {
   id: string; titulo: string; marca: string; talle: string; precio: number; categoria: string; condicion: string;
   costo: number; dibujo: string; color: string; fondo: string; estado: "disponible" | "reservada" | "vendida";
-  reservada_hasta: string | null; pedido_id: string | null; creada: string; vendida_en?: string | null; fotos?: string[] | null; precio_antes?: number | null; descripcion?: string | null;
+  reservada_hasta: string | null; pedido_id: string | null; creada: string; vendida_en?: string | null; fotos?: string[] | null; precio_antes?: number | null; descripcion?: string | null; mostrar_talle?: boolean | null;
 };
 export type Gasto = { id: string; fecha: string; concepto: string; monto: number; tipo?: "ingreso" | "egreso" };
 type Pedido = PedidoEnvio & { vence: string };
@@ -34,6 +34,7 @@ const aPrenda = (f: FilaPrenda): Prenda => ({
   id: f.id, t: f.titulo, b: f.marca, s: f.talle, p: f.precio, c: f.categoria,
   g: (DIBUJO_POR_CATEGORIA[f.categoria] ?? f.dibujo) as Prenda["g"], col: f.color, bg: f.fondo,
   st: vigente(f), cond: f.condicion, cost: f.costo, fotos: f.fotos ?? [], pa: f.precio_antes ?? undefined, desc: f.descripcion ?? undefined,
+  sinTalle: f.mostrar_talle === false || undefined,
 });
 // Sin mayúsculas ni acentos, para buscar "cardigan" y encontrar "Cárdigan".
 const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -426,6 +427,7 @@ function PrendaForm({ filas, prenda, onListo, onCancelar }: {
     precio: fmt(prenda?.precio ?? 0), categoria: prenda?.categoria ?? "Remeras", condicion: prenda?.condicion ?? CONDICIONES[1],
     costo: fmt(prenda?.costo ?? 0), antes: fmt(prenda?.precio_antes ?? 0), descripcion: prenda?.descripcion ?? "", estado: prenda ? ESTADO_LABEL[vigente(prenda)][0] : "Disponible",
   });
+  const [verTalle, setVerTalle] = useState(prenda?.mostrar_talle !== false);
   const [fotos, setFotos] = useState<string[]>(prenda?.fotos ?? []);
   const [subiendo, setSubiendo] = useState(0);
   const [guardando, setGuardando] = useState(false);
@@ -480,6 +482,8 @@ function PrendaForm({ filas, prenda, onListo, onCancelar }: {
       ...(num(f.antes) || prenda?.precio_antes ? { precio_antes: num(f.antes) > num(f.precio) ? num(f.antes) : null } : {}),
       // Igual que la oferta: solo se manda si se usa, así no falla antes de correr supabase/descripcion.sql.
       ...(f.descripcion.trim() || prenda?.descripcion ? { descripcion: f.descripcion.trim() || null } : {}),
+      // Igual: solo se manda si se tocó, así no falla antes de correr supabase/mostrar-talle.sql.
+      ...(!verTalle || prenda?.mostrar_talle === false ? { mostrar_talle: verTalle } : {}),
     };
     let r;
     if (prenda) {
@@ -497,7 +501,7 @@ function PrendaForm({ filas, prenda, onListo, onCancelar }: {
       r = await sb.from("prendas").insert({ id: `GS-${max + 1}`, ...datos, color, fondo });
     }
     setGuardando(false);
-    if (r.error) { setError("No se pudo guardar. Revisá los datos y probá de nuevo."); return; }
+    if (r.error) { setError(r.error.message.includes("mostrar_talle") ? "Para ocultar el talle falta correr supabase/mostrar-talle.sql en Supabase." : "No se pudo guardar. Revisá los datos y probá de nuevo."); return; }
     await onListo(datos.titulo);
   };
 
@@ -537,6 +541,8 @@ function PrendaForm({ filas, prenda, onListo, onCancelar }: {
         <label>Precio (Gs.)<input required inputMode="numeric" value={f.precio} onChange={money("precio")} placeholder="120.000" /></label>
         <label>Talle<select value={f.talle} onChange={set("talle")}>{talles.map(t => <option key={t}>{t}</option>)}</select></label>
       </div>
+      <label className="check-line"><input type="checkbox" checked={verTalle} onChange={e => setVerTalle(e.target.checked)} />
+        Mostrar talle en la portada<small className="env-hint">Si lo sacás, el talle se ve solo al abrir la prenda</small></label>
       <div className="two">
         <label>Tipo<select value={f.categoria} onChange={set("categoria")}>{CATEGORIAS.filter(c => c !== "Todo").map(c => <option key={c}>{c}</option>)}</select></label>
         <label>Estado de la prenda<select value={f.condicion} onChange={set("condicion")}>{CONDICIONES.map(c => <option key={c}>{c}</option>)}</select></label>

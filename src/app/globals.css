@@ -433,6 +433,9 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .order-act .cta{flex:1}
 .new-item{display:grid;gap:14px;padding:4px 18px 20px}
 .new-item label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.new-item .check-line{grid-template-columns:auto 1fr;align-items:center;column-gap:10px;font-weight:500}
+.new-item .check-line input{width:20px;height:20px;padding:0;accent-color:var(--petal-ink)}
+.new-item .check-line small{grid-column:2}
 .new-item input,.new-item select,.new-item textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);min-width:0}
 .new-item input:focus,.new-item select:focus,.new-item textarea:focus{outline:none;border-color:var(--petal-ink)}
 .new-item .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
