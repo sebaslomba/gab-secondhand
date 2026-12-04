@@ -42,7 +42,7 @@ const tienda = {
   description: DESCRIPCION, telephone: `+${WHATSAPP}`, sameAs: [INSTAGRAM, TIKTOK],
   areaServed: { "@type": "Country", name: "Paraguay" },
 };
-export const viewport: Viewport = { themeColor: "#F5F0E6", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#F5F0ED", viewportFit: "cover" };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // Cada visita arma la página con el estado real de las prendas (no una copia vieja del momento del deploy).

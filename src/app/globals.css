@@ -6,7 +6,7 @@ img{max-width:100%}
    Layout: frosted iOS bar → Home (headline, full-bleed rail, CTA, steps) | Tienda view (filters + card grid) → social footer. Admin view on #admin. */
 :root{
   --ivory:#F5F0E6; --espresso:#3E2723; --petal:#F4C9D6; --petal-ink:#C9718E;
-  --bg:#F5F0E6; --surface:#FFFCF7; --fg:#3E2723; --muted:#7A5E56; --line:rgba(62,39,35,.12);
+  --bg:#F5F0ED; --surface:#FFFCF7; --fg:#3E2723; --muted:#7A5E56; --line:rgba(62,39,35,.12);
   --glass:rgba(245,240,230,.72); --chip:#EDE5D8; --ok:#2F7A4E; --hold:#B26B12; --sold:#3E2723;
   --btn-fg:#3E2723; --btn-bg:#F4C9D6; --btn-hover:#EFB5C7; color-scheme:light; --shadow:0 1px 2px rgba(62,39,35,.06),0 12px 32px -12px rgba(62,39,35,.22);
   --display:var(--font-bricolage),"Avenir Next",system-ui,sans-serif;
@@ -648,7 +648,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .sheet.ed .s-body{flex:1;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));overscroll-behavior:contain}
 .sheet.ed .new-item{max-width:640px;margin:0 auto;padding:18px 0 0;gap:16px}
 .sheet.ed .new-item input,.sheet.ed .new-item select,.sheet.ed .new-item textarea{background:var(--surface)}
-.sheet.ed .order-act{position:sticky;bottom:0;margin:4px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,rgba(245,240,230,0),var(--bg) 22%)}
+.sheet.ed .order-act{position:sticky;bottom:0;margin:4px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,rgba(245,240,237,0),var(--bg) 22%)}
 .sheet.ed .order-act .cta{margin-top:0}
 .sheet.ed .order-act .ghost{flex:0 0 34%}
 /* Entrada: los campos aparecen uno detrás de otro */
