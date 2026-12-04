@@ -9,7 +9,7 @@ export const POLITICAS: { id: string; t: string; resumen: string; detalle: strin
     detalle: [
       "Armás tu carrito en la web y lo enviás por WhatsApp. Ese mensaje es un pedido, todavía no es una compra.",
       `Al enviarlo, las prendas quedan apartadas para vos ${RESERVA_MIN} minutos.`,
-      "Gab revisa el pedido, te confirma las prendas y te pasa los datos de pago.",
+      "Gab revisa el pedido y te confirma las prendas.",
     ],
   },
   {
