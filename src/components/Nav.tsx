@@ -14,16 +14,20 @@ export function Nav() {
   const [bump, setBump] = useState(0);
   const prev = useRef(n);
   useEffect(() => { if (n > prev.current) setBump(b => b + 1); prev.current = n; }, [n]);
-  // Franja de envíos: solo en el inicio; se va apenas se scrollea y no vuelve hasta recargar.
+  // Franja de envíos: solo en el inicio; se va apenas se scrollea y vuelve al llegar arriba del todo.
   const inicio = path === "/";
   const [franjaFuera, setFranjaFuera] = useState(false);
   useEffect(() => {
-    if (!inicio || franjaFuera) return;
-    const check = () => { if (window.scrollY > 4) setFranjaFuera(true); };
+    if (!inicio) return;
+    const check = () => {
+      const y = window.scrollY;
+      if (y > 4) setFranjaFuera(true);
+      else if (y <= 0) setFranjaFuera(false);
+    };
     check();
     window.addEventListener("scroll", check, { passive: true });
     return () => window.removeEventListener("scroll", check);
-  }, [inicio, franjaFuera]);
+  }, [inicio]);
   return (
     <>
     {inicio && (
