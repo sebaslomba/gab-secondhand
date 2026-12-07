@@ -182,24 +182,24 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
 /* Contact */
-.contact{background:var(--petal);color:var(--fg);padding-block:56px calc(40px + env(safe-area-inset-bottom,0px))}
+.contact{background:var(--fucsia);color:#fff;padding-block:56px calc(40px + env(safe-area-inset-bottom,0px))}
 .contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
 .contact h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;font-weight:800}
-.contact p{color:var(--muted);max-width:44ch}
-.contact h2 a{color:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--fg)}
+.contact p{color:rgba(255,255,255,.85);max-width:44ch}
+.contact h2 a{color:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:#fff}
 .socials{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-.socials a{display:grid;justify-items:center;gap:8px;text-decoration:none;color:var(--fg);font-size:13px;font-weight:500}
-.socials svg{width:28px;height:28px;box-sizing:content-box;padding:16px;border-radius:22px;background:rgba(255,252,247,.6);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 10px 24px -14px rgba(23,21,22,.5);transition:transform .25s var(--ios),background .2s}
+.socials a{display:grid;justify-items:center;gap:8px;text-decoration:none;color:#fff;font-size:13px;font-weight:500}
+.socials svg{width:28px;height:28px;box-sizing:content-box;padding:16px;border-radius:22px;color:var(--fg);background:rgba(255,252,247,.92);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 10px 24px -14px rgba(23,21,22,.5);transition:transform .25s var(--ios),background .2s}
 .socials a:hover svg{transform:translateY(-3px) scale(1.04);background:#FFFCF7}
 @media (max-width:760px){.socials{justify-content:flex-start}}
 @media (max-width:760px){.contact .wrap{grid-template-columns:1fr}}
-.contact .wrap.policies{display:block;margin-top:40px;padding-top:28px;border-top:1px solid rgba(23,21,22,.15)}
+.contact .wrap.policies{display:block;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.35)}
 .policies h3{font-size:18px;letter-spacing:-.01em;margin-bottom:12px}
 .policies ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
-.policies a{display:grid;gap:2px;padding:12px 14px;border-radius:16px;background:rgba(255,252,247,.55);border:1px solid rgba(255,255,255,.7);color:var(--fg);text-decoration:none;font-size:14px;line-height:1.35;transition:background .2s}
+.policies a{display:grid;gap:2px;padding:12px 14px;border-radius:16px;background:rgba(255,252,247,.92);border:1px solid rgba(255,255,255,.7);color:var(--fg);text-decoration:none;font-size:14px;line-height:1.35;transition:background .2s}
 .policies a:hover{background:#FFFCF7}
 .policies a span{color:var(--muted)}
-.policies .policies-more{display:inline-block;margin-top:14px;padding:0;background:none;border:0;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.policies .policies-more{display:inline-block;margin-top:14px;padding:0;background:none;border:0;font-weight:600;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media (min-width:700px){.policies ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.policies ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .policies-page{padding-block:32px 56px;max-width:760px}
