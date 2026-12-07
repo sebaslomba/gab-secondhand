@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BagIcon, CartIcon } from "./Icons";
@@ -18,8 +17,8 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="wrap">
-        <Link href="/" aria-label="Gab Secondhand, inicio">
-          <Image className="logo" src="/logo.png" alt="Gab Secondhand" width={700} height={149} priority />
+        <Link href="/" className="marca" aria-label="Gab Secondhand, inicio">
+          gab<span className="sh" aria-hidden="true">secondhand</span>
         </Link>
         <nav className="nav-links" aria-label="Principal">
           {admin ? (

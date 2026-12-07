@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { connection } from "next/server";
-import { Bricolage_Grotesque, Inter, Kaushan_Script } from "next/font/google";
+import { Archivo, Archivo_Black, Mr_Dafoe } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/components/Store";
 import { Nav } from "@/components/Nav";
@@ -14,9 +14,10 @@ import { DESCRIPCION, NOMBRE, SITIO, compartir } from "@/lib/sitio";
 import { catalogoPublico } from "@/lib/catalogo";
 import { INSTAGRAM, TIKTOK, WHATSAPP } from "@/lib/data";
 
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "600", "800"], variable: "--font-bricolage" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter" });
-const kaushan = Kaushan_Script({ subsets: ["latin"], weight: "400", variable: "--font-kaushan" });
+// Fuentes del rebranding "Firma" (todas Google Fonts, licencia SIL Open Font License: uso comercial libre).
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
+const archivoBlack = Archivo_Black({ subsets: ["latin"], weight: "400", variable: "--font-archivo-black" });
+const dafoe = Mr_Dafoe({ subsets: ["latin"], weight: "400", variable: "--font-dafoe" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
@@ -26,11 +27,11 @@ export const metadata: Metadata = {
   ...compartir(`${NOMBRE} · Ropa de segunda mano`, DESCRIPCION),
   icons: {
     icon: [
-      { url: "/gab-icon.png?v=2", type: "image/png", sizes: "32x32" },
-      { url: "/gab-favicon.ico?v=2", sizes: "any" },
+      { url: "/gab-icon.png?v=3", type: "image/png", sizes: "32x32" },
+      { url: "/gab-favicon.ico?v=3", sizes: "any" },
     ],
-    shortcut: "/gab-favicon.ico?v=2",
-    apple: "/apple-icon.png?v=2",
+    shortcut: "/gab-favicon.ico?v=3",
+    apple: "/apple-icon.png?v=3",
   },
   // Código de Google Search Console (se carga en Vercel como NEXT_PUBLIC_GOOGLE_VERIFICATION).
   verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } : undefined,
@@ -42,13 +43,13 @@ const tienda = {
   description: DESCRIPCION, telephone: `+${WHATSAPP}`, sameAs: [INSTAGRAM, TIKTOK],
   areaServed: { "@type": "Country", name: "Paraguay" },
 };
-export const viewport: Viewport = { themeColor: "#F5F0ED", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FAF7F4", viewportFit: "cover" };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // Cada visita arma la página con el estado real de las prendas (no una copia vieja del momento del deploy).
   await connection();
   return (
-    <html lang="es-PY" className={`${bricolage.variable} ${inter.variable} ${kaushan.variable}`}>
+    <html lang="es-PY" className={`${archivo.variable} ${archivoBlack.variable} ${dafoe.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tienda).replace(/</g, "\\u003c") }} />
         <StoreProvider inicial={await catalogoPublico().catch(() => null)}>
