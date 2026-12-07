@@ -101,6 +101,19 @@ export function StoreProvider({ children, inicial }: { children: React.ReactNode
     try { localStorage.setItem(KEY, JSON.stringify({ cart, reserved })); } catch { /* ignorar */ }
   }, [cart, reserved, loaded]);
 
+  // Con base de datos, el carrito guardado se limpia de prendas que ya no existen o se vendieron
+  // (por ejemplo, después de vaciar el catálogo), así el contador muestra lo real.
+  useEffect(() => {
+    if (!loaded || modo.current !== "db") return;
+    const vale = (id: string) => items.some(x => x.id === id && x.st !== "so");
+    setCart(c => (c.every(vale) ? c : c.filter(vale)));
+    setReserved(r => {
+      if (!r || r.ids.every(vale)) return r;
+      const ids = r.ids.filter(vale);
+      return ids.length ? { ...r, ids } : null;
+    });
+  }, [items, loaded]);
+
   // Al vencer la reserva, las prendas vuelven a estar disponibles (quedan en el carrito).
   useEffect(() => {
     if (!reserved) return;
