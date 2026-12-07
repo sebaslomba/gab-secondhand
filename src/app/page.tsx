@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <main className="view view-in">
       <section className="wrap hero">
-        <h1>La mejor calidad, con envíos <span className="brush">seguros.</span></h1>
+        <h1><span className="linea">La mejor calidad,</span> <span className="linea">con envíos <span className="brush">seguros.</span></span></h1>
       </section>
       <Rack />
       <div className="wrap home-cta">
