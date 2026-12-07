@@ -1,17 +1,18 @@
 html,body{margin:0}
+html{font-synthesis:none}
 img{max-width:100%}
 [hidden]{display:none!important}
 
 /* Single light look by choice: ivory and petal grounds, espresso only for text and lines.
    Layout: frosted iOS bar → Home (headline, full-bleed rail, CTA, steps) | Tienda view (filters + card grid) → social footer. Admin view on #admin. */
 :root{
-  --ivory:#FAF7F4; --espresso:#171516; --petal:#F0D4DE; --petal-ink:#D9503A; --tomate:#D9503A; --tomate-dk:#B8402C;
+  --ivory:#FAF7F4; --espresso:#171516; --petal:#F0D4DE; --petal-ink:#DE3E7B; --fucsia:#DE3E7B; --fucsia-dk:#B82E63;
   --bg:#FAF7F4; --surface:#FFFCF7; --fg:#171516; --muted:#6B6466; --line:rgba(23,21,22,.12);
   --glass:rgba(250,247,244,.72); --chip:#F0EBE7; --ok:#2F7A4E; --hold:#B26B12; --sold:#171516;
-  --btn-fg:#FFFFFF; --btn-bg:#D9503A; --btn-hover:#C4442F; color-scheme:light; --shadow:0 1px 2px rgba(23,21,22,.06),0 12px 32px -12px rgba(23,21,22,.22);
-  --display:var(--font-archivo),"Helvetica Neue",system-ui,sans-serif; --heavy:var(--font-archivo-black),var(--font-archivo),system-ui,sans-serif;
+  --btn-fg:#FFFFFF; --btn-bg:#DE3E7B; --btn-hover:#C8306A; color-scheme:light; --shadow:0 1px 2px rgba(23,21,22,.06),0 12px 32px -12px rgba(23,21,22,.22);
+  --display:var(--font-archivo),"Helvetica Neue",system-ui,sans-serif; --heavy:var(--font-anton),Impact,"Arial Narrow",sans-serif;
   --body:var(--font-archivo),-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-  --script:var(--font-dafoe),"Brush Script MT",cursive;
+  --script:var(--heavy);
   --ios:cubic-bezier(.32,.72,0,1);
 }
 
@@ -30,9 +31,11 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .nav .wrap{display:flex;align-items:center;gap:8px;height:64px;max-width:none;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .nav .cart-btn{margin-right:-9px}
 .logo{height:40px;width:auto;display:block}
-/* Logo Firma: "gab" pesado + "secondhand" en cursiva tomate cruzando */
-.marca{position:relative;display:inline-block;font-family:var(--heavy);font-weight:400;font-size:48px;line-height:1;letter-spacing:-.045em;color:var(--espresso);padding:0 .3em .3em .06em;text-decoration:none}
-.marca .sh{position:absolute;left:-.02em;bottom:.02em;font-family:var(--script);font-size:.6em;letter-spacing:0;color:var(--tomate);transform:rotate(-8deg);transform-origin:left bottom;white-space:nowrap}
+/* Logo "2nd fucsia": GAB en Anton + pastilla fucsia 2ND sobre HAND */
+.marca{display:inline-flex;align-items:center;gap:.14em;font-family:var(--heavy);font-weight:400;font-size:40px;line-height:.9;color:var(--espresso);text-decoration:none;text-transform:uppercase}
+.marca .gab{letter-spacing:-.01em}
+.marca .sh{display:grid;justify-items:center;gap:.06em;font-size:.36em;line-height:1}
+.marca .sh b{font-weight:400;background:var(--fucsia);color:#fff;border-radius:999px;padding:.12em .42em .1em}
 .nav-links{display:flex;gap:4px;margin-left:auto}
 .nav-links a{white-space:nowrap;color:var(--fg);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px}
 .nav-links a:hover{background:var(--chip)}
@@ -46,12 +49,12 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .wa:hover{background:var(--btn-hover)}
 .wa:active{transform:scale(.96)}
 .wa svg{width:18px;height:18px}
-@media (max-width:640px){.wa span{display:none}.wa{padding:10px}.logo{height:26px}.marca{font-size:40px}.nav .wrap{gap:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.nav .cart-btn{margin-right:-8px}.nav-links{gap:0}.nav-links a{white-space:nowrap;padding:7px 8px;font-size:14px;white-space:nowrap}}
+@media (max-width:640px){.wa span{display:none}.wa{padding:10px}.logo{height:26px}.marca{font-size:34px}.nav .wrap{gap:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.nav .cart-btn{margin-right:-8px}.nav-links{gap:0}.nav-links a{white-space:nowrap;padding:7px 8px;font-size:14px;white-space:nowrap}}
 
 /* Hero */
 .hero{padding-block:56px 8px}
-.hero h1{font-size:clamp(42px,7vw,92px);line-height:.98;letter-spacing:-.025em;word-spacing:.04em;font-weight:800;max-width:15ch}
-.hero h1 .brush{font-family:var(--script);font-weight:400;color:var(--tomate);font-size:1.12em;letter-spacing:0;display:inline-block;position:relative;padding:0 .18em;margin-left:.02em;z-index:0}
+.hero h1{font-family:var(--heavy);text-transform:uppercase;font-size:clamp(48px,8vw,108px);line-height:1.1;letter-spacing:0;font-weight:400;max-width:15ch}
+.hero h1 .brush{font-family:var(--heavy);font-weight:400;color:var(--fucsia);letter-spacing:0;display:inline-block;position:relative;padding:0 .18em;margin-left:.02em;z-index:0}
 .hero h1 .brush::before{content:"";position:absolute;inset:18% -2% 8% -2%;background:var(--petal);border-radius:40% 8% 50% 10%/60% 20% 70% 30%;transform:rotate(-2deg);z-index:-1;opacity:.95}
 
 /* Destacadas: tarjetas "vidriera" con arco, en carrusel. Sirve para cualquier foto (maniquí, varias prendas, otro ángulo). */
@@ -66,8 +69,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .hanger .ph .ph-img{object-position:center}
 .hanger .meta{padding:10px 14px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .hanger .meta b{font-family:var(--display);font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.hanger .sale-tag{position:absolute;left:10px;bottom:10px;z-index:3;background:#D9503A;color:#fff;border-radius:999px;padding:5px 11px;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 10px -4px rgba(150,50,34,.6)}
-.hanger .meta.is-sale b{color:#C4442F}
+.hanger .sale-tag{position:absolute;left:10px;bottom:10px;z-index:3;background:#DE3E7B;color:#fff;border-radius:999px;padding:5px 11px;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 10px -4px rgba(143,31,74,.6)}
+.hanger .meta.is-sale b{color:#C8306A}
 .hanger .meta b s{font-size:13px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:0}
 .hanger .meta small{color:var(--muted);white-space:nowrap;font-size:13px}
 @media (max-width:640px){.hanger{width:158px}.hanger .glass{border-radius:79px 79px 18px 18px}.hanger .meta{padding:8px 10px 12px}.hanger .meta b{font-size:17px}.hanger .meta small{font-size:12px}}
@@ -86,7 +89,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .view.view-in{animation:view-in .55s var(--ios) both}
 @keyframes view-in{from{opacity:0;transform:translateY(16px)}}
 .home-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding-block:4px 40px}
-.big-cta{display:inline-flex;align-items:center;gap:10px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:700;font-size:18px;padding:16px 26px;border-radius:999px;box-shadow:0 12px 28px -14px rgba(217,80,58,.9);transition:transform .25s var(--ios),background .2s}
+.big-cta{display:inline-flex;align-items:center;gap:10px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:700;font-size:18px;padding:16px 26px;border-radius:999px;box-shadow:0 12px 28px -14px rgba(222,62,123,.9);transition:transform .25s var(--ios),background .2s}
 .big-cta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ios)}
 .big-cta:hover{background:var(--btn-hover)} .big-cta:hover svg{transform:translateX(4px)} .big-cta:active{transform:scale(.97)}
 #avail-line{color:var(--muted);font-variant-numeric:tabular-nums}
@@ -125,18 +128,18 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .card .state{font-size:12px;font-weight:600;color:var(--ok);display:inline-flex;align-items:center;gap:5px}
 .card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 /* Listón diagonal en la esquina superior derecha: vendida, reservada u oferta. */
-.ribbon{position:absolute;top:0;right:0;width:118px;height:118px;overflow:hidden;border-top-right-radius:26px;pointer-events:none;z-index:4;--rb:var(--petal);--rb-fold:#D9503A;--rb-fg:var(--espresso)}
+.ribbon{position:absolute;top:0;right:0;width:118px;height:118px;overflow:hidden;border-top-right-radius:26px;pointer-events:none;z-index:4;--rb:var(--petal);--rb-fold:#DE3E7B;--rb-fg:var(--espresso)}
 .ribbon span{position:absolute;top:30px;left:-14px;width:180px;padding:8px 0;transform:rotate(45deg);background:var(--rb);color:var(--rb-fg);text-align:center;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;line-height:1;box-shadow:0 4px 8px -4px rgba(23,21,22,.45)}
 .ribbon.hold{--rb:var(--hold);--rb-fold:#7A4509;--rb-fg:#FFF8EE}
-.ribbon.sale{--rb:#D9503A;--rb-fold:#8F3020;--rb-fg:#fff}
-.ribbon.sale span{font-size:14px;box-shadow:0 4px 8px -4px rgba(150,50,34,.6)}
+.ribbon.sale{--rb:#DE3E7B;--rb-fold:#8F1F4A;--rb-fg:#fff}
+.ribbon.sale span{font-size:14px;box-shadow:0 4px 8px -4px rgba(143,31,74,.6)}
 @media (max-width:540px){.ribbon{width:88px;height:88px}.ribbon span{top:24px;left:-12px;width:136px;padding:6px 0;font-size:10px}.ribbon.sale span{font-size:11px}}
 .card.glass{overflow:visible}
 .card.is-sold{cursor:default}
 .card.is-sold:hover,.card.is-sold:active{transform:none;box-shadow:none}
 .card.is-sold:hover .ph svg,.card.is-sold:hover .ph .ph-img{transform:none}
 .card.is-sale{border-color:rgba(215,38,61,.4)}
-.card.is-sale .price{color:#C4442F}
+.card.is-sale .price{color:#C8306A}
 .price .was{font-size:.5em;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:6px}
 .card.is-hold{border-color:rgba(178,107,18,.55)}
 .card.is-hold .state{color:var(--hold)}
@@ -147,7 +150,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 /* Sold brush stamp */
 .stamp{position:absolute;left:-6%;right:-6%;top:42%;height:84px;display:grid;place-items:center;transform:rotate(-8deg);pointer-events:none;z-index:2}
 .stamp i{position:absolute;inset:0;background:var(--petal);border-radius:46% 12% 52% 18%/70% 30% 60% 40%;clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ios)}
-.stamp span{position:relative;font-family:var(--script);font-size:40px;color:#171516;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .4s .45s,transform .5s .45s var(--ios)}
+.stamp span{position:relative;font-family:var(--heavy);text-transform:uppercase;font-size:34px;color:#171516;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .4s .45s,transform .5s .45s var(--ios)}
 .card.is-sold .stamp i{clip-path:inset(0 0 0 0)}
 .card.is-sold .stamp span{opacity:1;transform:none}
 @media (max-width:540px){.stamp{height:60px}.stamp span{font-size:28px}}
@@ -393,7 +396,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .cart-sum div{display:flex;justify-content:space-between;gap:12px}
 .cart-sum div span:last-child{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
 .cart-total{border-top:1px solid var(--line);margin-top:10px}
-.sent{margin-top:16px;border-radius:20px;padding:16px;background:rgba(240,212,222,.35);border:1px solid rgba(217,80,58,.35);display:grid;gap:6px}
+.sent{margin-top:16px;border-radius:20px;padding:16px;background:rgba(240,212,222,.35);border:1px solid rgba(222,62,123,.35);display:grid;gap:6px}
 .sent b{font-family:var(--display);font-size:20px;letter-spacing:-.02em}
 .sent p{margin:0;font-size:14px;color:var(--muted)}
 .linkish{justify-self:start;border:0;background:none;padding:4px 0;color:var(--petal-ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
@@ -695,7 +698,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 @media (max-width:420px){.env-est{gap:5px;padding:0 14px 14px}.env-est button{font-size:11.5px;flex-direction:column;gap:3px;min-height:46px}}
 
 /* ---- WhatsApp flotante (todas las páginas de la tienda). "Arriba" queda encima de este botón. ---- */
-.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--btn-bg);color:var(--btn-fg);border:1px solid rgba(23,21,22,.12);box-shadow:0 2px 4px rgba(23,21,22,.1),0 12px 28px -12px rgba(217,80,58,.9);transition:transform .2s var(--ios),background .2s}
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--btn-bg);color:var(--btn-fg);border:1px solid rgba(23,21,22,.12);box-shadow:0 2px 4px rgba(23,21,22,.1),0 12px 28px -12px rgba(222,62,123,.9);transition:transform .2s var(--ios),background .2s}
 .wa-fab:hover{background:var(--btn-hover)}
 .wa-fab:active{transform:scale(.92)}
 .wa-fab svg{width:30px;height:30px}

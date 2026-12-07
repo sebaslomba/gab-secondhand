@@ -18,7 +18,7 @@ export function Nav() {
     <header className="nav">
       <div className="wrap">
         <Link href="/" className="marca" aria-label="Gab Secondhand, inicio">
-          gab<span className="sh" aria-hidden="true">secondhand</span>
+          <span className="gab">Gab</span><span className="sh" aria-hidden="true"><b>2nd</b>hand</span>
         </Link>
         <nav className="nav-links" aria-label="Principal">
           {admin ? (
