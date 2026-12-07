@@ -26,11 +26,11 @@ export const metadata: Metadata = {
   ...compartir(`${NOMBRE} · Ropa de segunda mano`, DESCRIPCION),
   icons: {
     icon: [
-      { url: "/gab-icon.png?v=4", type: "image/png", sizes: "32x32" },
-      { url: "/gab-favicon.ico?v=4", sizes: "any" },
+      { url: "/gab-icon.png?v=5", type: "image/png", sizes: "192x192" },
+      { url: "/gab-favicon.ico?v=5", sizes: "any" },
     ],
-    shortcut: "/gab-favicon.ico?v=4",
-    apple: "/apple-icon.png?v=4",
+    shortcut: "/gab-favicon.ico?v=5",
+    apple: "/apple-icon.png?v=5",
   },
   // Código de Google Search Console (se carga en Vercel como NEXT_PUBLIC_GOOGLE_VERIFICATION).
   verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } : undefined,
