@@ -51,6 +51,13 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .wa svg{width:18px;height:18px}
 @media (max-width:640px){.wa span{display:none}.wa{padding:10px}.logo{height:26px}.marca{font-size:34px}.nav .wrap{gap:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.nav .cart-btn{margin-right:-8px}.nav-links{gap:0}.nav-links a{white-space:nowrap;padding:7px 8px;font-size:14px;white-space:nowrap}}
 
+/* Franja de envíos (solo inicio) */
+.franja{display:grid;grid-template-rows:1fr;background:var(--petal);color:var(--espresso);transition:grid-template-rows .45s var(--ios) .1s}
+.franja>div{overflow:hidden;min-height:0}
+.franja p{margin:0;padding:8px 16px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;transition:transform .35s var(--ios),opacity .25s}
+.franja.fuera{grid-template-rows:0fr}
+.franja.fuera p{transform:translateY(-100%);opacity:0}
+
 /* Hero */
 .hero{padding-block:56px 8px}
 .hero h1{font-family:var(--heavy);text-transform:uppercase;font-size:clamp(28px,9.5vw,108px);line-height:1.1;letter-spacing:0;font-weight:400}

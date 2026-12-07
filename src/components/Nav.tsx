@@ -14,7 +14,23 @@ export function Nav() {
   const [bump, setBump] = useState(0);
   const prev = useRef(n);
   useEffect(() => { if (n > prev.current) setBump(b => b + 1); prev.current = n; }, [n]);
+  // Franja de envíos: solo en el inicio; se va apenas se scrollea y no vuelve hasta recargar.
+  const inicio = path === "/";
+  const [franjaFuera, setFranjaFuera] = useState(false);
+  useEffect(() => {
+    if (!inicio || franjaFuera) return;
+    const check = () => { if (window.scrollY > 4) setFranjaFuera(true); };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [inicio, franjaFuera]);
   return (
+    <>
+    {inicio && (
+      <div className={`franja${franjaFuera ? " fuera" : ""}`} aria-hidden={franjaFuera || undefined}>
+        <div><p>Delivery y envíos a todo el país</p></div>
+      </div>
+    )}
     <header className="nav">
       <div className="wrap">
         <Link href="/" className="marca" aria-label="Gab Secondhand, inicio">
@@ -38,5 +54,6 @@ export function Nav() {
         )}
       </div>
     </header>
+    </>
   );
 }
