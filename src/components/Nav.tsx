@@ -32,7 +32,15 @@ export function Nav() {
     <>
     {inicio && (
       <div className={`franja${franjaFuera ? " fuera" : ""}`} aria-hidden={franjaFuera || undefined}>
-        <div><p>Delivery y envíos a todo el país</p></div>
+        <div><p>
+          <svg className="franja-ico" viewBox="0 0 30 20" aria-hidden="true">
+            <path d="M2 7h6M4 11h5M2 15h6" />
+            <rect x="11" y="3" width="17" height="15" rx="2.5" />
+            <path className="cinta" d="M17.5 3v6.5l2-1.3 2 1.3V3" />
+            <path className="tapa" d="M11 8.5h17" />
+          </svg>
+          Delivery y envíos a todo el país
+        </p></div>
       </div>
     )}
     <header className="nav">

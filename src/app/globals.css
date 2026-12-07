@@ -59,6 +59,13 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .franja:not(.fuera) p{transition-delay:.2s}
 /* Sin anclaje de scroll: si no, al cerrarse la franja el navegador vuelve a 0 y se reabre en bucle */
 html:has(.franja){overflow-anchor:none}
+.franja p{display:flex;align-items:center;justify-content:center;gap:8px}
+.franja-ico{width:27px;height:18px;flex:none;overflow:visible;transition:transform .45s var(--ios)}
+.franja-ico path{fill:none;stroke:var(--fucsia);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.franja-ico rect{fill:var(--fucsia)}
+.franja-ico .cinta{fill:var(--petal);stroke:none}
+.franja-ico .tapa{stroke:var(--fucsia-dk);stroke-width:1.4}
+.franja.fuera .franja-ico{transform:translateX(18px)}
 .franja.fuera p{transform:translateY(-100%);opacity:0}
 
 /* Hero */
