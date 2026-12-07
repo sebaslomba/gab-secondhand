@@ -59,8 +59,9 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .franja:not(.fuera) p{transition-delay:.2s}
 /* Sin anclaje de scroll: si no, al cerrarse la franja el navegador vuelve a 0 y se reabre en bucle */
 html:has(.franja){overflow-anchor:none}
-.franja p{display:flex;align-items:center;justify-content:center;gap:8px}
-.franja-ico{width:17px;height:10px;margin-top:-1px;position:relative;top:-1px;flex:none;overflow:visible;transition:transform .45s var(--ios)}
+.franja p{line-height:1.4}
+/* Alto = altura de las mayúsculas de Archivo y apoyado en la línea base: queda al ras de las letras */
+.franja-ico{display:inline-block;vertical-align:baseline;height:.72em;height:1cap;width:auto;aspect-ratio:27.5/15;margin-right:.6em;flex:none;overflow:visible;transition:transform .45s var(--ios)}
 .franja-ico path{fill:none;stroke:var(--espresso);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .franja-ico rect{fill:var(--espresso)}
 .franja-ico .cinta{fill:var(--petal);stroke:none}
