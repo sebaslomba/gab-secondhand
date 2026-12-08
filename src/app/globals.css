@@ -54,7 +54,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 /* Franja de envíos (solo inicio) */
 .franja{display:grid;grid-template-rows:1fr;background:var(--petal);color:var(--espresso);transition:grid-template-rows .45s var(--ios)}
 .franja>div{overflow:hidden;min-height:0}
-.franja p{margin:0;padding:8px 16px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;transition:transform .35s var(--ios),opacity .25s}
+.franja p{margin:0;padding:8px 16px;text-align:center;font-size:14px;color:var(--muted);transition:transform .35s var(--ios),opacity .25s}
 .franja.fuera{grid-template-rows:0fr;transition-delay:.1s}
 .franja:not(.fuera) p{transition-delay:.2s}
 /* Sin anclaje de scroll: si no, al cerrarse la franja el navegador vuelve a 0 y se reabre en bucle */
