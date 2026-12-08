@@ -32,10 +32,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .nav .cart-btn{margin-right:-9px}
 .logo{height:40px;width:auto;display:block}
 /* Logo "2nd fucsia": GAB en Anton + pastilla fucsia 2ND sobre HAND */
-.marca{display:inline-flex;align-items:center;gap:.14em;font-family:var(--heavy);font-weight:400;font-size:40px;line-height:.9;color:var(--espresso);text-decoration:none;text-transform:uppercase}
-.marca .gab{letter-spacing:-.01em}
-.marca .sh{display:grid;justify-items:center;gap:.06em;font-size:.36em;line-height:1}
-.marca .sh b{font-weight:400;background:var(--fucsia);color:#fff;border-radius:999px;padding:.12em .42em .1em}
+.marca{display:inline-flex;align-items:center;text-decoration:none}
+.marca img{display:block;height:40px;width:auto}
 .nav-links{display:flex;gap:4px;margin-left:auto}
 .nav-links a{white-space:nowrap;color:var(--fg);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px}
 .nav-links a:hover{background:var(--chip)}
@@ -49,7 +47,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .wa:hover{background:var(--btn-hover)}
 .wa:active{transform:scale(.96)}
 .wa svg{width:18px;height:18px}
-@media (max-width:640px){.wa span{display:none}.wa{padding:10px}.logo{height:26px}.marca{font-size:34px}.nav .wrap{gap:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.nav .cart-btn{margin-right:-8px}.nav-links{gap:0}.nav-links a{white-space:nowrap;padding:7px 8px;font-size:14px;white-space:nowrap}}
+@media (max-width:640px){.wa span{display:none}.wa{padding:10px}.logo{height:26px}.marca img{height:34px}.nav .wrap{gap:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.nav .cart-btn{margin-right:-8px}.nav-links{gap:0}.nav-links a{white-space:nowrap;padding:7px 8px;font-size:14px;white-space:nowrap}}
 
 /* Franja de envíos (solo inicio) */
 .franja{display:grid;grid-template-rows:1fr;background:var(--petal);color:var(--espresso);transition:grid-template-rows .45s var(--ios)}
