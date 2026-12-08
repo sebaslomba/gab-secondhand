@@ -58,6 +58,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 /* Sin anclaje de scroll: si no, al cerrarse la franja el navegador vuelve a 0 y se reabre en bucle */
 html:has(.franja){overflow-anchor:none}
 .franja p{line-height:1.4}
+@media (max-width:640px){.franja p{font-size:13px;line-height:1.35;padding:7px 14px}}
 /* Alto = altura de las mayúsculas de Archivo y apoyado en la línea base: queda al ras de las letras */
 .franja-ico{display:inline-block;vertical-align:baseline;height:.72em;height:1cap;width:auto;aspect-ratio:27.5/15;margin-right:.6em;flex:none;overflow:visible;transition:transform .45s var(--ios)}
 .franja-ico path{fill:none;stroke:var(--espresso);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}

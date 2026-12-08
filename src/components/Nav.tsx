@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BagIcon, CartIcon } from "./Icons";
 import { useStore } from "./Store";
+import { RESERVA_MIN } from "@/lib/data";
 
 export function Nav() {
   const path = usePathname();
@@ -40,7 +41,7 @@ export function Nav() {
             <path className="cinta" d="M17.5 3v6.5l2-1.3 2 1.3V3" />
             <path className="tapa" d="M11 8.5h17" />
           </svg>
-          Delivery y envíos a todo el país
+          Te abrimos WhatsApp con tu pedido listo para mandar. Las prendas quedan apartadas para vos {RESERVA_MIN} minutos.
         </p></div>
       </div>
     )}
