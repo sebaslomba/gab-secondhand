@@ -17,9 +17,11 @@ export const pedidoTexto = (ps: Prenda[], zona: string, codigo?: string) => {
     codigo ? `Hola Gab! Quiero estos productos (pedido *#${codigo}*):` : "Hola Gab! Quiero estos productos:",
     ...ps.map(p => `> ${p.t} *[${p.id}]* · Gs. ${gs(p.p)}`),
     "",
-    `Prendas: Gs. ${gs(sub)}`,
-    envio !== null ? `Envío a ${zona}: Gs. ${gs(envio)}` : "Envío al interior por Multienvíos: a cotizar",
-    envio !== null ? `*Total a pagar: Gs. ${gs(sub + envio)}*` : `*Total prendas: Gs. ${gs(sub)}* (falta sumar el envío)`,
+    `*Total prendas: Gs. ${gs(sub)}*`,
+    "",
+    ...(envio !== null
+      ? [`Delivery a ${zona}: Gs. ${gs(envio)}`, "_El pago del delivery se coordina por WhatsApp y se le abona al repartidor._"]
+      : ["Envío al interior por Multienvíos: se cotiza por WhatsApp"]),
   ].join("\n");
 };
 
@@ -144,9 +146,12 @@ export function CartSheet() {
               {zona === ENVIO_INTERIOR && <p className="cart-note" style={{ marginTop: 6 }}>Al interior enviamos por Multienvíos. Gab te pasa el costo por WhatsApp.</p>}
               <div className="cart-sum">
                 <div><span>Prendas</span><span>Gs. {gs(total)}</span></div>
-                <div><span>Envío</span><span>{!zona ? "Elegí tu zona" : envio !== null ? `Gs. ${gs(envio)}` : "A cotizar"}</span></div>
               </div>
-              <div className="cart-total"><span>Total a pagar</span><b key={total + (envio ?? 0)} className="tick"><small>Gs.</small>{gs(total + (envio ?? 0))}</b></div>
+              <div className="cart-total"><span>Total a pagar</span><b key={total} className="tick"><small>Gs.</small>{gs(total)}</b></div>
+              <div className="cart-sum">
+                <div><span>Delivery</span><span>{!zona ? "Elegí tu zona" : envio !== null ? `Gs. ${gs(envio)}` : "Se cotiza"}</span></div>
+              </div>
+              {zona && zona !== ENVIO_INTERIOR && <p className="cart-note" style={{ marginTop: 6 }}>El pago del delivery se coordina por WhatsApp y se le abona al repartidor.</p>}
 
               {enviado ? (
                 <div className="sent">
