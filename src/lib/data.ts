@@ -32,7 +32,7 @@ export const PRENDAS: Prenda[] = [
   { id: "GS-103", t: "Jean mom tiro alto", b: "Mango", s: "38", p: 85000, c: "Pantalones", g: "jeans", col: "#4F6E95", bg: "#E1E7EE", st: "av", cond: "Muy buen estado", cost: 28000 },
   { id: "GS-104", t: "Remera vintage estampada", b: "Nike", s: "L", p: 60000, c: "Remeras", g: "tee", col: "#F5F0E6", bg: "#EAD9CF", st: "av", cond: "Buen estado", cost: 15000, pa: 80000 },
   { id: "GS-105", t: "Pollera plisada satinada", b: "H&M", s: "M", p: 70000, c: "Polleras", g: "skirt", col: "#C9A27E", bg: "#F4E4D6", st: "av", cond: "Como nuevo", cost: 22000 },
-  { id: "GS-106", t: "Sweater tejido trenzado", b: "Sin marca", s: "M", p: 110000, c: "Abrigos", g: "sweater", col: "#EADFCB", bg: "#E6DDD0", st: "av", cond: "Muy buen estado", cost: 35000 },
+  { id: "GS-106", t: "Sweater tejido trenzado", b: "", s: "M", p: 110000, c: "Abrigos", g: "sweater", col: "#EADFCB", bg: "#E6DDD0", st: "av", cond: "Muy buen estado", cost: 35000 },
   { id: "GS-107", t: "Blazer marrón entallado", b: "Mango", s: "L", p: 150000, c: "Abrigos", g: "jacket", col: "#7A4E36", bg: "#EADBCF", st: "ho", cond: "Muy buen estado", cost: 50000 },
   { id: "GS-108", t: "Vestido corto floral", b: "Shein", s: "XS", p: 75000, c: "Vestidos", g: "dress", col: "#F4C9D6", bg: "#F7E3E9", st: "so", cond: "Buen estado", cost: 20000 },
   { id: "GS-109", t: "Remera básica rosa", b: "Uniqlo", s: "S", p: 45000, c: "Remeras", g: "tee", col: "#F4C9D6", bg: "#F1E4DC", st: "av", cond: "Como nuevo", cost: 12000 },
@@ -78,7 +78,7 @@ export const ESTADO_DE_DB: Record<FilaCatalogo["estado"], Estado> = { disponible
 export const ESTADO_A_DB: Record<Estado, FilaCatalogo["estado"]> = { av: "disponible", ho: "reservada", so: "vendida" };
 export const CONDICIONES = ["Como nuevo", "Muy buen estado", "Buen estado"];
 export const deFila = (f: FilaCatalogo): Prenda => ({
-  id: f.id, t: f.titulo, b: f.marca, s: f.talle, p: f.precio, c: f.categoria,
+  id: f.id, t: f.titulo, b: f.marca === "Sin marca" ? "" : f.marca ?? "", s: f.talle, p: f.precio, c: f.categoria,
   g: (["tee", "dress", "jeans", "jacket", "skirt", "sweater"].includes(f.dibujo) ? f.dibujo : DIBUJO_POR_CATEGORIA[f.categoria] ?? "tee") as Prenda["g"],
   col: f.color, bg: f.fondo, st: ESTADO_DE_DB[f.estado], cond: f.condicion, cost: 0, fotos: f.fotos ?? [], pa: f.precio_antes ?? undefined, desc: f.descripcion?.trim() || undefined,
   sinTalle: f.mostrar_talle === false || undefined,

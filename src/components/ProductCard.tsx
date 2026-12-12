@@ -22,7 +22,7 @@ export function ProductCard({ it, index, animate }: { it: Prenda; index: number;
         <div className="stamp" aria-hidden><i /><span>Vendida</span></div>
       </div>
       <div className="info">
-        <div className="top"><span className="brand">{it.b}</span><span className="state"><i className={`dot ${cls}`} />{lab}</span></div>
+        <div className="top"><span className="brand">{it.b || "\u00a0"}</span><span className="state"><i className={`dot ${cls}`} />{lab}</span></div>
         <div className="title-row"><h3>{it.t}</h3>{!it.sinTalle && <span className="size-chip">Talle {it.s}</span>}</div>
         <div className="price"><small>Gs.</small>{gs(it.p)}{oferta && <s className="was">{gs(it.pa!)}</s>}</div>
       </div>
