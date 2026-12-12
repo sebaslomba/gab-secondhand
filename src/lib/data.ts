@@ -20,7 +20,7 @@ export const RESERVA_MIN = 15;
 export const ALIAS = { alias: "gab.secondhand", titular: "A definir", banco: "A definir" };
 
 export const CATEGORIAS = ["Todo", "Remeras", "Vestidos", "Pantalones", "Polleras", "Abrigos", "Shorts", "Calzado", "Accesorios"];
-export const TALLES = ["XS", "S", "M", "L", "38", "40"];
+export const TALLES = ["XS", "S", "M", "L", "XL", "XXL", "38", "40"];
 export const ESTADO_LABEL: Record<Estado, [string, string]> = {
   av: ["Disponible", ""], ho: ["Reservada", "hold"], so: ["Vendida", "sold"],
 };
