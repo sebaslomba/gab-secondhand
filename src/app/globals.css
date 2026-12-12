@@ -790,3 +790,6 @@ html:has(.franja){overflow-anchor:none}
 .env-elegir .thumbph svg{width:70%}
 .env-elegir small{display:block;color:var(--muted);font-size:12px}
 .env-elegir .empty-row{padding:10px}
+/* Precio siempre al pie: si el título ocupa 2 líneas, las tarjetas de la misma fila igual alinean el precio */
+.card .info{flex:1;grid-template-rows:auto auto 1fr}
+.card .info .price{align-self:end}
