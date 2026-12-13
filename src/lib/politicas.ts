@@ -15,7 +15,7 @@ export const POLITICAS: { id: string; t: string; resumen: string; detalle: strin
   {
     id: "pagos",
     t: "Pagos",
-    resumen: "Por transferencia, dentro de los 10 minutos. El pedido se cierra recién con el pago.",
+    resumen: "Por transferencia, dentro de los 15 minutos. El pedido se cierra recién con el pago.",
     detalle: [
       "Pagás por transferencia.",
       "Cuando Gab te pasa los datos de pago, tenés 10 minutos para pagar. Si no, el pedido se cancela y las prendas vuelven a la tienda.",
