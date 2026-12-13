@@ -357,15 +357,15 @@ function ReservaManual({ prendas, onCerrar, onListo }: {
   const sinAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const palabras = sinAcento(busca).split(/\s+/).filter(Boolean);
   const vistas = libres.filter(x => elegidas.has(x.id) || palabras.every(w => sinAcento(`${x.t} ${x.b} ${x.s} ${x.id}`).includes(w))).slice(0, 40);
-  const envio = ZONAS_ENVIO.find(z => z.z === f.zona)?.m ?? 0;
-  const total = libres.filter(x => elegidas.has(x.id)).reduce((a, x) => a + x.p, 0) + envio;
+  // Total solo de prendas: el delivery se le paga al repartidor.
+  const total = libres.filter(x => elegidas.has(x.id)).reduce((a, x) => a + x.p, 0);
 
   const guardar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!elegidas.size) { setError("Elegí al menos una prenda."); return; }
     setGuardando(true); setError("");
     const { data, error } = await sb.rpc("pedido_manual", {
-      p_ids: [...elegidas], p_cliente: f.cliente.trim(), p_telefono: f.telefono.trim(), p_zona: f.zona, p_envio: envio,
+      p_ids: [...elegidas], p_cliente: f.cliente.trim(), p_telefono: f.telefono.trim(), p_zona: f.zona, p_envio: 0,
       p_pago: f.pago === "Pagado" ? "pagado" : "pendiente",
     });
     setGuardando(false);

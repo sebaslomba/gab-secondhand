@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { db, dbLista, type EstadoDb } from "@/lib/db";
-import { RESERVA_MIN, ZONAS_ENVIO } from "@/lib/data";
+import { RESERVA_MIN } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
@@ -31,13 +31,12 @@ export async function POST(req: Request) {
   const ids = Array.isArray(b.ids) ? b.ids.filter((x): x is string => typeof x === "string" && x.length <= 40) : [];
   if (ids.length === 0 || ids.length > 30) return NextResponse.json({ error: "ids" }, { status: 400 });
   const zona = typeof b.zona === "string" ? b.zona.slice(0, 80) : "";
-  // El envío se toma de la tabla del servidor, no de lo que mande el navegador.
-  const envio = ZONAS_ENVIO.find(z => z.z === zona)?.m ?? 0;
+  // El delivery no suma al total: se coordina por WhatsApp y se le paga al repartidor.
   const anterior = typeof b.anterior === "string" && UUID.test(b.anterior) ? b.anterior : null;
 
   const r = await db("rpc/reservar_prendas", {
     method: "POST",
-    body: JSON.stringify({ p_ids: ids, p_zona: zona, p_envio: envio, p_minutos: RESERVA_MIN, p_anterior: anterior }),
+    body: JSON.stringify({ p_ids: ids, p_zona: zona, p_envio: 0, p_minutos: RESERVA_MIN, p_anterior: anterior }),
   });
   if (!r.ok) {
     // Queda en los logs de Vercel para saber qué respondió la base.
