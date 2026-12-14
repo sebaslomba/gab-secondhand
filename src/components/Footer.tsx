@@ -28,6 +28,7 @@ export function Footer() {
         </ul>
         <Link href="/politicas" className="policies-more">Ver todas las políticas y privacidad</Link>
       </div>}
+      <p className="wrap credito">© {new Date().getFullYear()} Gab Secondhand — Desarrollada por <a href="https://www.instagram.com/mldevstudio/" target="_blank" rel="noopener">MLDev Studio</a></p>
     </footer>
   );
 }

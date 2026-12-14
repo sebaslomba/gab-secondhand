@@ -221,6 +221,8 @@ html:has(.franja){overflow-anchor:none}
 .policies .policies-more{display:inline-block;margin-top:14px;padding:0;background:none;border:0;font-weight:600;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media (min-width:700px){.policies ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.policies ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.contact .credito{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35);font-size:13px;color:rgba(255,255,255,.85);max-width:none}
+.contact .credito a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .policies-page{padding-block:32px 56px;max-width:760px}
 .policies-page h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.03em;font-weight:800}
 .policies-page .lead{color:var(--muted);margin:6px 0 24px}
