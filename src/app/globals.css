@@ -79,24 +79,15 @@ html:has(.franja){overflow-anchor:none}
 .hero h1 .linea{display:block;white-space:nowrap}
 .hero h1 .brush{font-family:var(--heavy);font-weight:400;color:var(--fucsia);letter-spacing:0;display:inline-block;margin-left:.02em}
 
-/* Destacadas: tarjetas "vidriera" con arco, en carrusel. Sirve para cualquier foto (maniquí, varias prendas, otro ángulo). */
+/* Destacadas (y colecciones del inicio): carrusel con las mismas tarjetas de la tienda. */
 .rackband{position:relative;margin-top:28px}
 .hangers{display:flex;justify-content:safe center;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(24px,env(safe-area-inset-left,0px)) 32px;scrollbar-width:none}
 .hangers::-webkit-scrollbar{display:none}
-.hanger{flex:none;width:200px;scroll-snap-align:center;border:0;background:none;padding:0;text-align:left;animation:vitrina-in .7s var(--ios) both;animation-delay:calc(var(--i)*70ms);transition:transform .35s var(--ios)}
-.hanger:hover,.hanger:focus-visible{transform:translateY(-6px)}
+.hanger{flex:none;display:flex;width:240px;scroll-snap-align:center;animation:vitrina-in .7s var(--ios) both;animation-delay:calc(var(--i)*70ms)}
+.hanger .card{width:100%}
 @keyframes vitrina-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.hanger .glass{border-radius:100px 100px 22px 22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
-.hanger .ph{aspect-ratio:3/4;border-radius:0}
-.hanger .ph .ph-img{object-position:center}
-.hanger .meta{padding:10px 14px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.hanger .meta b{font-family:var(--display);font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.hanger .sale-tag{position:absolute;left:10px;bottom:10px;z-index:3;background:#DE3E7B;color:#fff;border-radius:999px;padding:5px 11px;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 10px -4px rgba(143,31,74,.6)}
-.hanger .meta.is-sale b{color:#C8306A}
-.hanger .meta b s{font-size:13px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:0}
-.hanger .meta small{color:var(--muted);white-space:nowrap;font-size:13px}
-@media (max-width:640px){.hanger{width:158px}.hanger .glass{border-radius:79px 79px 18px 18px}.hanger .meta{padding:8px 10px 12px}.hanger .meta b{font-size:17px}.hanger .meta small{font-size:12px}}
-@media (prefers-reduced-motion:reduce){.hanger{animation:none;transition:none}}
+@media (max-width:640px){.hanger{width:172px}.hangers{gap:12px}}
+@media (prefers-reduced-motion:reduce){.hanger{animation:none}}
 
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
 .dot.hold{background:var(--hold)} .dot.sold{background:var(--sold)}
@@ -132,7 +123,7 @@ html:has(.franja){overflow-anchor:none}
 @media (max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .card{position:relative;border-radius:26px;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .35s var(--ios),box-shadow .35s var(--ios)}
 .card:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 26px 50px -24px rgba(23,21,22,.45)}
-.card:hover .ph svg,.hanger:hover .ph svg{transform:scale(1.06) rotate(-1.5deg)}
+.card:hover .ph svg{transform:scale(1.06) rotate(-1.5deg)}
 .card:active{transform:scale(.97)}
 .ph{position:relative;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
 .card .ph{margin:8px 8px 0;border-radius:20px}
