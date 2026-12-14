@@ -83,10 +83,10 @@ html:has(.franja){overflow-anchor:none}
 .rackband{position:relative;margin-top:28px}
 .hangers{display:flex;justify-content:safe center;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(24px,env(safe-area-inset-left,0px)) 32px;scrollbar-width:none}
 .hangers::-webkit-scrollbar{display:none}
-.hanger{flex:none;display:flex;width:240px;scroll-snap-align:center;animation:vitrina-in .7s var(--ios) both;animation-delay:calc(var(--i)*70ms)}
+.hanger{flex:none;display:flex;width:300px;scroll-snap-align:center;animation:vitrina-in .7s var(--ios) both;animation-delay:calc(var(--i)*70ms)}
 .hanger .card{width:100%}
 @keyframes vitrina-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media (max-width:640px){.hanger{width:172px}.hangers{gap:12px}}
+@media (max-width:640px){.hanger{width:74vw}.hangers{gap:14px}}
 @media (prefers-reduced-motion:reduce){.hanger{animation:none}}
 
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
