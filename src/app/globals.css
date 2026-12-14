@@ -30,6 +30,11 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(252,239,243,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:8px;height:64px;max-width:none;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .nav .cart-btn{margin-right:-9px}
+.nav{animation:nav-in .6s var(--ios) both}
+.nav .marca,.nav .nav-links,.nav .cart-btn:not(.bump){animation:nav-item .5s var(--ios) both}
+.nav .marca{animation-delay:.15s}.nav .nav-links{animation-delay:.25s}.nav .cart-btn:not(.bump){animation-delay:.33s}
+@keyframes nav-in{from{opacity:0;transform:translateY(-100%)}}
+@keyframes nav-item{from{opacity:0;transform:translateY(-8px)}}
 .logo{height:40px;width:auto;display:block}
 /* Logo "2nd fucsia": GAB en Anton + pastilla fucsia 2ND sobre HAND */
 .marca{display:inline-flex;align-items:center;text-decoration:none}
@@ -221,7 +226,7 @@ html:has(.franja){overflow-anchor:none}
 .policies .policies-more{display:inline-block;margin-top:14px;padding:0;background:none;border:0;font-weight:600;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media (min-width:700px){.policies ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.policies ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.contact .credito{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35);font-size:13px;color:rgba(255,255,255,.85);max-width:none}
+.contact .credito{display:block;text-align:center;margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35);font-size:13px;color:rgba(255,255,255,.85);max-width:none}
 .contact .credito a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .policies-page{padding-block:32px 56px;max-width:760px}
 .policies-page h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.03em;font-weight:800}
