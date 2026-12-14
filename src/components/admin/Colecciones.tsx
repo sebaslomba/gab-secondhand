@@ -9,9 +9,11 @@ type Fila = { id: string; colecciones?: string[] | null };
 const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 /** Pestañas temáticas de la tienda (ej. "Prendas navideñas"): crear, mostrar en el inicio, elegir prendas y eliminar. */
-export function Colecciones({ lista, filas, prendas, onCambio }: {
+export function Colecciones({ lista, filas, prendas, onCambio, onNueva }: {
   // null: todavía no se corrió supabase/colecciones.sql.
   lista: Coleccion[] | null; filas: Fila[]; prendas: Prenda[]; onCambio: () => Promise<void>;
+  // Abre "Nueva prenda" con esta colección ya marcada.
+  onNueva: (id: string) => void;
 }) {
   const sb = supabase()!;
   const { toast, sync } = useStore();
@@ -98,8 +100,9 @@ export function Colecciones({ lista, filas, prendas, onCambio }: {
                   {dentro.length > 6 && <span>+{dentro.length - 6}</span>}
                 </div>
               )}
+              <button type="button" className="adm-add colec-nueva-prenda" onClick={() => onNueva(c.id)}><span aria-hidden="true">+</span>Nueva prenda en esta colección</button>
               <div className="colec-acc">
-                <button type="button" className="cta" onClick={() => { setAbierta(abierto ? null : c.id); setBusca(""); }}>{abierto ? "Listo" : "Elegir prendas"}</button>
+                <button type="button" className={`cta${abierto ? "" : " ghost"}`} onClick={() => { setAbierta(abierto ? null : c.id); setBusca(""); }}>{abierto ? "Listo" : "Elegir prendas"}</button>
                 <button type="button" className="cta ghost" onClick={() => eliminar(c)}>Eliminar</button>
               </div>
               {abierto && <Elegir c={c} prendas={prendas} filas={filas} busca={busca} setBusca={setBusca} onToggle={alternar} />}

@@ -856,3 +856,5 @@ html:has(.franja){overflow-anchor:none}
 .colec-chips{display:flex;flex-wrap:wrap;gap:8px}
 .colec-chips button{border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .colec-chips button[aria-pressed="true"]{background:var(--fucsia);border-color:var(--fucsia);color:#fff}
+.colec-nueva-prenda{margin-top:12px}
+.colec-acc .cta.ghost{border:1.5px solid var(--line)}

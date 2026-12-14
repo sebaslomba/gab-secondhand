@@ -163,9 +163,10 @@ function Panel({ email }: { email: string }) {
   const [ahora, setAhora] = useState(0);
   // Hoja de prenda: "nueva" o la prenda a editar. Se guarda aparte de "abierta" para que el contenido
   // no desaparezca mientras la hoja se cierra con la animación.
-  const [hoja, setHoja] = useState<{ p: FilaPrenda | null; n: number }>({ p: null, n: 0 });
+  const [hoja, setHoja] = useState<{ p: FilaPrenda | null; n: number; cols?: string[] }>({ p: null, n: 0 });
   const [abierta, setAbierta] = useState(false);
-  const abrir = (p: FilaPrenda | null) => { setHoja(h => ({ p, n: h.n + 1 })); setAbierta(true); };
+  // cols: al crear desde una colección, la prenda nueva ya viene marcada en ella.
+  const abrir = (p: FilaPrenda | null, cols?: string[]) => { setHoja(h => ({ p, n: h.n + 1, cols })); setAbierta(true); };
   const cerrar = () => setAbierta(false);
   useEffect(() => {
     if (!abierta) return;
@@ -386,7 +387,7 @@ function Panel({ email }: { email: string }) {
             </section>
           )}
 
-          {activa === "Colecciones" && <Colecciones lista={colecciones} filas={filas} prendas={prendas} onCambio={cargar} />}
+          {activa === "Colecciones" && <Colecciones lista={colecciones} filas={filas} prendas={prendas} onCambio={cargar} onNueva={id => abrir(null, [id])} />}
 
           {activa === "Envíos" && <Envios pedidos={pedidos} nombres={new Map(filas.map(f => [f.id, f.titulo]))} prendas={porId} onCambio={cargar} />}
 
@@ -408,12 +409,12 @@ function Panel({ email }: { email: string }) {
           </button>
           <div>
             <h3>{hoja.p ? "Editar prenda" : "Nueva prenda"}</h3>
-            <small>{hoja.p ? `${hoja.p.id} · ${hoja.p.titulo}` : "Se publica al instante en la tienda"}</small>
+            <small>{hoja.p ? `${hoja.p.id} · ${hoja.p.titulo}` : hoja.cols?.length ? `Se publica al instante en ${colecciones?.find(c => c.id === hoja.cols![0])?.nombre ?? "la colección"}` : "Se publica al instante en la tienda"}</small>
           </div>
         </header>
         <div className="s-body">
           {hoja.n > 0 && (
-            <PrendaForm key={hoja.n} filas={filas} colecciones={colecciones ?? []} prenda={hoja.p ?? undefined}
+            <PrendaForm key={hoja.n} filas={filas} colecciones={colecciones ?? []} inicialCols={hoja.cols} prenda={hoja.p ?? undefined}
               onListo={async t => { const era = hoja.p; cerrar(); await listo(era ? `Guardaste “${t}”` : `Publicaste “${t}”`); }}
               onCancelar={cerrar} />
           )}
@@ -425,8 +426,8 @@ function Panel({ email }: { email: string }) {
 }
 
 // Formulario para publicar una prenda nueva o editar una existente.
-function PrendaForm({ filas, colecciones, prenda, onListo, onCancelar }: {
-  filas: FilaPrenda[]; colecciones: Coleccion[]; prenda?: FilaPrenda; onListo: (t: string) => Promise<void>; onCancelar?: () => void;
+function PrendaForm({ filas, colecciones, inicialCols, prenda, onListo, onCancelar }: {
+  filas: FilaPrenda[]; colecciones: Coleccion[]; inicialCols?: string[]; prenda?: FilaPrenda; onListo: (t: string) => Promise<void>; onCancelar?: () => void;
 }) {
   const sb = supabase()!;
   const fmt = (n: number) => (n ? gs(n) : "");
@@ -436,7 +437,7 @@ function PrendaForm({ filas, colecciones, prenda, onListo, onCancelar }: {
     costo: fmt(prenda?.costo ?? 0), antes: fmt(prenda?.precio_antes ?? 0), descripcion: prenda?.descripcion ?? "", estado: prenda ? ESTADO_LABEL[vigente(prenda)][0] : "Disponible",
   });
   const [verTalle, setVerTalle] = useState(prenda?.mostrar_talle !== false);
-  const [cols, setCols] = useState<string[]>(prenda?.colecciones ?? []);
+  const [cols, setCols] = useState<string[]>(prenda?.colecciones ?? inicialCols ?? []);
   const [fotos, setFotos] = useState<string[]>(prenda?.fotos ?? []);
   const [subiendo, setSubiendo] = useState(0);
   const [guardando, setGuardando] = useState(false);
