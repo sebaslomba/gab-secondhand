@@ -1,14 +1,15 @@
 "use client";
-import { enOferta, gs } from "@/lib/data";
+import { enOferta, gs, type Prenda } from "@/lib/data";
 import { Garment } from "./Garment";
 import { useStore } from "./Store";
 
 // Destacadas en formato "vidriera": tarjetas con arco en carrusel. No depende del ángulo ni del encuadre de la foto.
-export function Rack() {
+// Sin "prendas": las primeras disponibles. Con "prendas": las de una colección (inicio).
+export function Rack({ prendas, label = "Destacadas" }: { prendas?: Prenda[]; label?: string }) {
   const { items, open } = useStore();
-  const picks = items.filter(i => i.st === "av").slice(0, 6);
+  const picks = prendas ?? items.filter(i => i.st === "av").slice(0, 6);
   return (
-    <section className="rackband" aria-label="Destacadas">
+    <section className="rackband" aria-label={label}>
       <div className="hangers">
         {picks.map((it, k) => (
           <button key={it.id} className="hanger" style={{ ["--i" as string]: k }} onClick={() => open(it.id)}

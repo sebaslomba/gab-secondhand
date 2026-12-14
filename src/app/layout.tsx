@@ -11,7 +11,7 @@ import { Toast } from "@/components/Toast";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { Estadisticas } from "@/components/Estadisticas";
 import { DESCRIPCION, NOMBRE, SITIO, compartir } from "@/lib/sitio";
-import { catalogoPublico } from "@/lib/catalogo";
+import { catalogoPublico, coleccionesPublicas } from "@/lib/catalogo";
 import { INSTAGRAM, TIKTOK, WHATSAPP } from "@/lib/data";
 
 // Fuentes del rebranding "2nd fucsia" (Google Fonts, licencia SIL Open Font License: uso comercial libre).
@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="es-PY" className={`${anton.variable} ${archivo.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tienda).replace(/</g, "\\u003c") }} />
-        <StoreProvider inicial={await catalogoPublico().catch(() => null)}>
+        <StoreProvider inicial={await catalogoPublico().catch(() => null)} colecciones={await coleccionesPublicas().catch(() => [])}>
           <div className="bgfx" aria-hidden="true" />
           <Nav />
           {children}

@@ -5,20 +5,21 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import {
   CATEGORIAS, CONDICIONES, DIBUJO_POR_CATEGORIA, ESTADO_A_DB, ESTADO_DE_DB, ESTADO_LABEL, TALLES, gs,
-  type Estado, type Prenda,
+  type Coleccion, type Estado, type Prenda,
 } from "@/lib/data";
 import { Garment } from "@/components/Garment";
 import { Segmented } from "@/components/Segmented";
 import { useStore } from "@/components/Store";
 import { ChevronIcon } from "@/components/Icons";
 import { Filters } from "@/components/Filters";
+import { Colecciones } from "@/components/admin/Colecciones";
 import { EditorFoto, type Ajustes } from "@/components/admin/EditorFoto";
 import { Direccion, Envios, PrendasPedido, quien, type PedidoEnvio } from "@/components/admin/Envios";
 
 type FilaPrenda = {
   id: string; titulo: string; marca: string; talle: string; precio: number; categoria: string; condicion: string;
   costo: number; dibujo: string; color: string; fondo: string; estado: "disponible" | "reservada" | "vendida";
-  reservada_hasta: string | null; pedido_id: string | null; creada: string; vendida_en?: string | null; fotos?: string[] | null; precio_antes?: number | null; descripcion?: string | null; mostrar_talle?: boolean | null;
+  reservada_hasta: string | null; pedido_id: string | null; creada: string; vendida_en?: string | null; fotos?: string[] | null; precio_antes?: number | null; descripcion?: string | null; mostrar_talle?: boolean | null; colecciones?: string[] | null;
 };
 export type Gasto = { id: string; fecha: string; concepto: string; monto: number; tipo?: "ingreso" | "egreso" };
 type Pedido = PedidoEnvio & { vence: string };
@@ -34,7 +35,7 @@ const aPrenda = (f: FilaPrenda): Prenda => ({
   id: f.id, t: f.titulo, b: f.marca, s: f.talle, p: f.precio, c: f.categoria,
   g: (DIBUJO_POR_CATEGORIA[f.categoria] ?? f.dibujo) as Prenda["g"], col: f.color, bg: f.fondo,
   st: vigente(f), cond: f.condicion, cost: f.costo, fotos: f.fotos ?? [], pa: f.precio_antes ?? undefined, desc: f.descripcion ?? undefined,
-  sinTalle: f.mostrar_talle === false || undefined,
+  sinTalle: f.mostrar_talle === false || undefined, cols: f.colecciones ?? [],
 });
 // Sin mayúsculas ni acentos, para buscar "cardigan" y encontrar "Cárdigan".
 const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -179,16 +180,20 @@ function Panel({ email }: { email: string }) {
   const [estado, setEstado] = useState("Todas");
   // null: la tabla de gastos todavía no existe en la base (falta correr supabase/finanzas.sql).
   const [gastos, setGastos] = useState<Gasto[] | null>([]);
+  // null: la tabla de colecciones todavía no existe (falta correr supabase/colecciones.sql).
+  const [colecciones, setColecciones] = useState<Coleccion[] | null>([]);
 
   const cargar = useCallback(async () => {
-    const [p, o, g] = await Promise.all([
+    const [p, o, g, c] = await Promise.all([
       sb.from("prendas").select("*").order("creada", { ascending: false }),
       sb.from("pedidos").select("*").order("creado", { ascending: false }).limit(200),
       sb.from("gastos").select("*").order("fecha", { ascending: false }),
+      sb.from("colecciones").select("id,nombre,en_inicio,orden").order("orden").order("creada"),
     ]);
     if (p.data) setFilas(p.data as FilaPrenda[]);
     if (o.data) setPedidos(o.data as Pedido[]);
     setGastos(g.error ? null : (g.data as Gasto[]));
+    setColecciones(c.error ? null : (c.data as Coleccion[]));
     setAhora(Date.now());
   }, [sb]);
   // Se actualiza solo cada 20 segundos y al volver a la app.
@@ -247,6 +252,7 @@ function Panel({ email }: { email: string }) {
     { k: "Prendas", sub: "Editá precio, talle o estado", n: prendas.length },
     { k: "Envíos", sub: "Pago, día y forma de envío de cada pedido", n: pedidos.filter(p => p.estado === "confirmado" && !p.enviado).length },
     { k: "Nueva prenda", sub: "Publicá algo nuevo en la tienda" },
+    { k: "Colecciones", sub: "Pestañas temáticas, como Prendas navideñas", n: colecciones?.length },
     { k: "Finanzas", sub: "Lo que entró, lo que gastaste y lo que ganaste" },
     { k: "Cuenta", sub: "Contraseña y cerrar sesión" },
   ];
@@ -376,9 +382,11 @@ function Panel({ email }: { email: string }) {
           {activa === "Nueva prenda" && (
             <section className="panel">
               <h2>Nueva prenda</h2>
-              <PrendaForm filas={filas} onListo={async t => { await listo(`Publicaste “${t}”`); setSeccion("Prendas"); }} />
+              <PrendaForm filas={filas} colecciones={colecciones ?? []} onListo={async t => { await listo(`Publicaste “${t}”`); setSeccion("Prendas"); }} />
             </section>
           )}
+
+          {activa === "Colecciones" && <Colecciones lista={colecciones} filas={filas} prendas={prendas} onCambio={cargar} />}
 
           {activa === "Envíos" && <Envios pedidos={pedidos} nombres={new Map(filas.map(f => [f.id, f.titulo]))} prendas={porId} onCambio={cargar} />}
 
@@ -405,7 +413,7 @@ function Panel({ email }: { email: string }) {
         </header>
         <div className="s-body">
           {hoja.n > 0 && (
-            <PrendaForm key={hoja.n} filas={filas} prenda={hoja.p ?? undefined}
+            <PrendaForm key={hoja.n} filas={filas} colecciones={colecciones ?? []} prenda={hoja.p ?? undefined}
               onListo={async t => { const era = hoja.p; cerrar(); await listo(era ? `Guardaste “${t}”` : `Publicaste “${t}”`); }}
               onCancelar={cerrar} />
           )}
@@ -417,8 +425,8 @@ function Panel({ email }: { email: string }) {
 }
 
 // Formulario para publicar una prenda nueva o editar una existente.
-function PrendaForm({ filas, prenda, onListo, onCancelar }: {
-  filas: FilaPrenda[]; prenda?: FilaPrenda; onListo: (t: string) => Promise<void>; onCancelar?: () => void;
+function PrendaForm({ filas, colecciones, prenda, onListo, onCancelar }: {
+  filas: FilaPrenda[]; colecciones: Coleccion[]; prenda?: FilaPrenda; onListo: (t: string) => Promise<void>; onCancelar?: () => void;
 }) {
   const sb = supabase()!;
   const fmt = (n: number) => (n ? gs(n) : "");
@@ -428,6 +436,7 @@ function PrendaForm({ filas, prenda, onListo, onCancelar }: {
     costo: fmt(prenda?.costo ?? 0), antes: fmt(prenda?.precio_antes ?? 0), descripcion: prenda?.descripcion ?? "", estado: prenda ? ESTADO_LABEL[vigente(prenda)][0] : "Disponible",
   });
   const [verTalle, setVerTalle] = useState(prenda?.mostrar_talle !== false);
+  const [cols, setCols] = useState<string[]>(prenda?.colecciones ?? []);
   const [fotos, setFotos] = useState<string[]>(prenda?.fotos ?? []);
   const [subiendo, setSubiendo] = useState(0);
   const [guardando, setGuardando] = useState(false);
@@ -484,6 +493,8 @@ function PrendaForm({ filas, prenda, onListo, onCancelar }: {
       ...(f.descripcion.trim() || prenda?.descripcion ? { descripcion: f.descripcion.trim() || null } : {}),
       // Igual: solo se manda si se tocó, así no falla antes de correr supabase/mostrar-talle.sql.
       ...(!verTalle || prenda?.mostrar_talle === false ? { mostrar_talle: verTalle } : {}),
+      // Solo si hay colecciones creadas (o la prenda tenía), así no falla antes de correr supabase/colecciones.sql.
+      ...(colecciones.length || prenda?.colecciones?.length ? { colecciones: cols.filter(id => colecciones.some(c => c.id === id)) } : {}),
     };
     let r;
     if (prenda) {
@@ -554,6 +565,16 @@ function PrendaForm({ filas, prenda, onListo, onCancelar }: {
       <label>Precio antes (para ponerla en oferta)<input inputMode="numeric" value={f.antes} onChange={money("antes")} placeholder="Vacío = sin oferta" />
         {num(f.antes) > 0 && num(f.antes) <= num(f.precio) && <small className="env-hint">Tiene que ser mayor que el precio para que salga en oferta</small>}
       </label>
+      {colecciones.length > 0 && (
+        <div className="field-seg"><span>Colecciones <small className="env-hint">Opcional. Tocá para sumarla</small></span>
+          <div className="colec-chips" role="group" aria-label="Colecciones">
+            {colecciones.map(c => (
+              <button type="button" key={c.id} aria-pressed={cols.includes(c.id)}
+                onClick={() => setCols(x => x.includes(c.id) ? x.filter(y => y !== c.id) : [...x, c.id])}>{c.nombre}</button>
+            ))}
+          </div>
+        </div>
+      )}
       <label>Descripción<textarea rows={3} value={f.descripcion} onChange={set("descripcion")} placeholder="Opcional. Ej: medidas, tela, detalles" /></label>
       {prenda && (
         <div className="field-seg"><span>En la tienda</span>

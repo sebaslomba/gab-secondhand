@@ -1,9 +1,11 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { PRENDAS, RESERVA_MIN, deFila, type Estado, type FilaCatalogo, type Prenda } from "@/lib/data";
+import { COLECCIONES, PRENDAS, RESERVA_MIN, deFila, type Coleccion, type Estado, type FilaCatalogo, type Prenda } from "@/lib/data";
 
 type Ctx = {
   items: Prenda[];
+  // Pestañas temáticas que crea Gab (ej. "Prendas navideñas").
+  colecciones: Coleccion[];
   setEstado: (id: string, st: Estado) => void;
   openId: string | null;
   open: (id: string) => void;
@@ -34,10 +36,11 @@ const StoreCtx = createContext<Ctx | null>(null);
 const KEY = "gab-carrito";
 const RESERVA_MS = RESERVA_MIN * 60 * 1000;
 
-export function StoreProvider({ children, inicial }: { children: React.ReactNode; inicial?: FilaCatalogo[] | null }) {
+export function StoreProvider({ children, inicial, colecciones: colIni }: { children: React.ReactNode; inicial?: FilaCatalogo[] | null; colecciones?: Coleccion[] }) {
   // El servidor ya manda el catálogo en el HTML (Google lo ve y la tienda aparece sin esperar).
   // Sin eso, con base de datos se arranca vacío (sin mostrar las prendas de ejemplo) hasta que llega.
   const [items, setItems] = useState<Prenda[]>(() => inicial ? inicial.map(deFila) : process.env.NEXT_PUBLIC_SUPABASE_URL ? [] : PRENDAS);
+  const [colecciones, setColecciones] = useState<Coleccion[]>(() => inicial ? colIni ?? [] : process.env.NEXT_PUBLIC_SUPABASE_URL ? [] : COLECCIONES);
   const [openId, setOpenId] = useState<string | null>(null);
   const [toastMsg, setToast] = useState<Ctx["toastMsg"]>(null);
   const [cart, setCart] = useState<string[]>([]);
@@ -65,10 +68,11 @@ export function StoreProvider({ children, inicial }: { children: React.ReactNode
     try {
       const r = await fetch("/api/catalogo", { cache: "no-store" });
       // Base sin preparar o caída: se muestran las prendas de ejemplo y todo sigue en modo local.
-      if (!r.ok) { setItems(cur => (cur.length ? cur : PRENDAS)); return; }
-      const j = (await r.json()) as { modo: string; prendas: FilaCatalogo[] };
+      if (!r.ok) { setItems(cur => (cur.length ? cur : PRENDAS)); setColecciones(cur => (cur.length ? cur : COLECCIONES)); return; }
+      const j = (await r.json()) as { modo: string; prendas: FilaCatalogo[]; colecciones?: Coleccion[] };
       modo.current = "db";
       setItems(j.prendas.map(deFila));
+      setColecciones(j.colecciones ?? []);
     } catch { /* sin conexión: se queda con lo último que sabía */ }
   }, []);
   // Al entrar y cada vez que la persona vuelve a la pestaña, se actualizan los estados.
@@ -181,7 +185,7 @@ export function StoreProvider({ children, inicial }: { children: React.ReactNode
 
   return (
     <StoreCtx.Provider value={{
-      items, setEstado, openId, open: setOpenId, close: () => setOpenId(null), toast, toastMsg,
+      items, colecciones, setEstado, openId, open: setOpenId, close: () => setOpenId(null), toast, toastMsg,
       cart, inCart, addToCart, removeFromCart, cartOpen,
       openCart: () => { setOpenId(null); setCartOpen(true); }, closeCart: () => setCartOpen(false),
       reserved, reserveCart, finishOrder, sync,

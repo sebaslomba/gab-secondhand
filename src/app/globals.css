@@ -800,3 +800,59 @@ html:has(.franja){overflow-anchor:none}
 /* Precio siempre al pie: si el título ocupa 2 líneas, las tarjetas de la misma fila igual alinean el precio */
 .card .info{flex:1;grid-template-rows:auto auto 1fr}
 .card .info .price{align-self:end}
+
+/* Colecciones (pestañas temáticas que crea Gab). Tienda: fila de pestañas sobre los filtros. Inicio: bloque con vidriera. */
+.colec-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px 4px;scroll-padding-inline:16px}
+.colec-tabs::-webkit-scrollbar{display:none}
+.colec-tabs button{flex:none;border:1.5px solid var(--line);background:rgba(255,252,247,.7);color:var(--fg);border-radius:999px;padding:9px 16px;font-family:var(--display);font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ios)}
+.colec-tabs button:hover{border-color:var(--fg)}
+.colec-tabs button:active{transform:scale(.96)}
+.colec-tabs button[aria-selected="true"]{background:var(--fg);border-color:var(--fg);color:#fff}
+.colec-tabs button:not(:first-child)[aria-selected="true"]{background:var(--fucsia);border-color:var(--fucsia)}
+.colec-home{padding-block:40px 8px;border-top:1px solid var(--line)}
+.colec-home-head{display:flex;align-items:end;justify-content:space-between;gap:16px}
+.colec-home h2{font-family:var(--heavy);font-weight:400;text-transform:uppercase;font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:0;margin-top:10px}
+.colec-pill{display:inline-block;background:var(--fucsia);color:#fff;border-radius:999px;padding:4px 12px;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.colec-ver{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:700;color:var(--fg);text-decoration:none;border-bottom:2px solid var(--fucsia);padding-bottom:2px;margin-bottom:8px}
+.colec-ver svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ios)}
+.colec-ver:hover svg{transform:translateX(3px)}
+.colec-home .rackband{margin-top:12px}
+/* Panel: colecciones */
+.colec-adm-intro{margin:0;padding:0 18px 6px;color:var(--muted);font-size:14px;line-height:1.45;max-width:620px}
+.colec-nueva{padding-top:10px;max-width:620px}
+.colec-nueva .cta{margin-top:0}
+.colec-lista{display:grid;gap:12px;padding:0 18px 18px}
+.colec-card{border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--bg)}
+.colec-card header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.colec-card header b{display:block;font-family:var(--heavy);font-weight:400;text-transform:uppercase;font-size:22px;letter-spacing:.01em;line-height:1.1}
+.colec-card header small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.colec-switch{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:13px;font-weight:600;cursor:pointer}
+.colec-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.colec-switch span{position:relative;width:44px;height:26px;border-radius:13px;background:var(--chip);border:1px solid var(--line);transition:background .25s}
+.colec-switch span::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ios)}
+.colec-switch input:checked+span{background:var(--fucsia);border-color:var(--fucsia)}
+.colec-switch input:checked+span::after{transform:translateX(18px)}
+.colec-switch input:focus-visible+span{outline:2px solid var(--fucsia);outline-offset:2px}
+.colec-thumbs{display:flex;align-items:center;gap:6px;margin-top:12px}
+.colec-thumbs .ph{width:44px;height:44px;border-radius:12px;overflow:hidden;display:grid;place-items:center;flex:none}
+.colec-thumbs .ph svg{width:70%}
+.colec-thumbs span{font-size:13px;font-weight:700;color:var(--muted);padding-left:4px}
+.colec-acc{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px}
+.colec-acc .cta{margin:0;padding:12px 16px;font-size:15px}
+.colec-elegir{margin-top:14px;display:grid;gap:8px}
+.colec-elegir>.env-hint{margin:0;font-size:13px}
+.colec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px;max-height:min(60vh,520px);overflow-y:auto;padding:2px}
+.colec-item{position:relative;display:grid;gap:4px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--fg)}
+.colec-item .ph{aspect-ratio:1/1;border-radius:14px;overflow:hidden;display:grid;place-items:center;border:2px solid transparent;transition:border-color .2s,transform .2s var(--ios)}
+.colec-item .ph svg{width:66%}
+.colec-item small{font-size:12px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.colec-item:active .ph{transform:scale(.96)}
+.colec-item[aria-pressed="true"] .ph{border-color:var(--fucsia)}
+.colec-check{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.85);border:1.5px solid var(--line);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.colec-check svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.colec-item[aria-pressed="true"] .colec-check{background:var(--fucsia);border-color:var(--fucsia)}
+.colec-item[aria-pressed="true"] .colec-check svg{opacity:1}
+.colec-item:disabled{opacity:.6}
+.colec-chips{display:flex;flex-wrap:wrap;gap:8px}
+.colec-chips button{border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.colec-chips button[aria-pressed="true"]{background:var(--fucsia);border-color:var(--fucsia);color:#fff}

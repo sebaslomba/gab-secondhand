@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Rack } from "@/components/Rack";
+import { ColeccionesInicio } from "@/components/ColeccionesInicio";
 import { RESERVA_MIN } from "@/lib/data";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </Link>
       </div>
+      <ColeccionesInicio />
       <section className="how" id="como">
         <div className="wrap">
           <h2>Cómo comprar</h2>

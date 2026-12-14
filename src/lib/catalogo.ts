@@ -1,5 +1,5 @@
 import { db, dbLista } from "./db";
-import { PRENDAS, deFila, type FilaCatalogo, type Prenda } from "./data";
+import { PRENDAS, deFila, type Coleccion, type FilaCatalogo, type Prenda } from "./data";
 
 // Lecturas del catálogo desde el servidor (link de cada prenda y sitemap).
 export async function prendaPorId(id: string): Promise<Prenda | null> {
@@ -33,4 +33,11 @@ export async function catalogoPublico(): Promise<FilaCatalogo[] | null> {
   // Si falta la columna vendida_en (no se corrió finanzas.sql), se muestran todas como antes.
   const ocultar = new Set<string>(viejas.ok ? (await viejas.json()).map((x: { id: string }) => x.id) : []);
   return ((await r.json()) as FilaCatalogo[]).filter(x => !ocultar.has(x.id));
+}
+
+// Colecciones temáticas (pestañas de la tienda). [] si todavía no se corrió supabase/colecciones.sql.
+export async function coleccionesPublicas(): Promise<Coleccion[]> {
+  if (!dbLista) return [];
+  const r = await db("colecciones?select=id,nombre,en_inicio,orden&order=orden.asc,creada.asc");
+  return r.ok ? r.json() : [];
 }

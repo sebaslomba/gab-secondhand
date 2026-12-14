@@ -1,22 +1,27 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CATEGORIAS, TALLES } from "@/lib/data";
+import { CATEGORIAS, TALLES, slug } from "@/lib/data";
 import { useStore } from "@/components/Store";
 import { ProductCard } from "@/components/ProductCard";
 import { Filters } from "@/components/Filters";
 import { BackToTop } from "@/components/BackToTop";
 
 export function TiendaVista() {
-  const { items } = useStore();
+  const { items, colecciones } = useStore();
+  // Pestaña de colección elegida (id) o null = todo el catálogo. Se puede entrar con /tienda?coleccion=nombre.
+  const [colec, setColec] = useState<string | null>(null);
   const [cat, setCat] = useState("Todo");
   const [size, setSize] = useState<string | null>(null);
   const [anim, setAnim] = useState(0);
   const head = useRef<HTMLElement>(null);
 
+  // Solo se muestran las pestañas que tienen alguna prenda a la venta.
+  const tabs = colecciones.filter(c => items.some(i => i.st !== "so" && i.cols?.includes(c.id)));
+  const activa = tabs.find(c => c.id === colec) ?? null;
   const list = items
-    .filter(i => (cat === "Todo" || i.c === cat) && (!size || i.s === size))
+    .filter(i => (!activa || i.cols?.includes(activa.id)) && (cat === "Todo" || i.c === cat) && (!size || i.s === size))
     .sort((a, b) => Number(a.st === "so") - Number(b.st === "so"));
-  const filtered = cat !== "Todo" || !!size;
+  const filtered = cat !== "Todo" || !!size || !!activa;
   const n = list.filter(i => i.st !== "so").length;
   const what = cat === "Todo" ? "prendas" : cat.toLowerCase();
 
@@ -26,6 +31,17 @@ export function TiendaVista() {
     if (top < 0) head.current?.scrollIntoView({ behavior: "smooth" });
   };
   useEffect(() => { window.scrollTo(0, 0); }, []);
+  // ?coleccion=prendas-navidenas abre esa pestaña (link del inicio o compartido por WhatsApp).
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("coleccion");
+    const c = q && colecciones.find(x => slug(x.nombre) === q);
+    if (c) queueMicrotask(() => setColec(c.id));
+  }, [colecciones]);
+  const elegir = (id: string | null) => change(() => {
+    setColec(id);
+    const c = colecciones.find(x => x.id === id);
+    history.replaceState(null, "", c ? `/tienda?coleccion=${slug(c.nombre)}` : "/tienda");
+  });
 
   return (
     <>
@@ -33,10 +49,18 @@ export function TiendaVista() {
       <section className="wrap shop" id="catalogo" ref={head}>
         <div className="shop-head">
           <div>
-            <h1 className="rise">{!filtered ? "Recién llegadas" : `${cat === "Todo" ? "Todo" : cat}${size ? `, talle ${size}` : ""}`}</h1>
+            <h1 className="rise">{!filtered ? "Recién llegadas" : `${activa ? activa.nombre : cat === "Todo" ? "Todo" : cat}${activa && cat !== "Todo" ? `, ${cat.toLowerCase()}` : ""}${size ? `, talle ${size}` : ""}`}</h1>
             <p className="result rise" style={{ ["--d" as string]: 1 }}>{!filtered ? "Tocá una prenda para verla de cerca y sumarla al carrito." : `${n} ${n === 1 ? "prenda disponible" : "prendas disponibles"}`}</p>
           </div>
         </div>
+        {tabs.length > 0 && (
+          <div className="colec-tabs rise" role="tablist" aria-label="Colecciones" style={{ ["--d" as string]: 2 }}>
+            <button type="button" role="tab" aria-selected={!activa} onClick={() => elegir(null)}>Todo</button>
+            {tabs.map(c => (
+              <button type="button" role="tab" key={c.id} aria-selected={activa?.id === c.id} onClick={() => elegir(c.id)}>{c.nombre}</button>
+            ))}
+          </div>
+        )}
         <div className="rise" style={{ ["--d" as string]: 2 }}>
         <Filters groups={[
           { key: "cat", label: "Tipo de ropa", value: cat, active: cat !== "Todo", options: CATEGORIAS, selected: cat,
@@ -48,12 +72,17 @@ export function TiendaVista() {
         {/* Al entrar, las tarjetas aparecen en cascada después del título y los filtros; al filtrar, arrancan enseguida. */}
         <div className="grid" key={anim} style={{ ["--d0" as string]: anim ? "0ms" : "240ms" }}>
           {list.length ? list.map((it, k) => <ProductCard key={it.id} it={it} index={k} animate />) : (
-            <div className="empty">
+            size ? <div className="empty">
               <b>No hay {what} en talle {size}</b>
               <span>Sacá el talle para ver {cat === "Todo" ? "todo" : `todas las ${what}`}, o escribinos y te avisamos cuando entre una.</span>
               <button type="button" onClick={() => change(() => setSize(null))}>Ver todos los talles</button>
+            </div> : (
+            <div className="empty">
+              <b>No hay {what} en {activa?.nombre ?? "la tienda"}</b>
+              <span>Mirá el resto de la colección, o escribinos y te avisamos cuando entre una.</span>
+              <button type="button" onClick={() => change(() => setCat("Todo"))}>Ver toda la colección</button>
             </div>
-          )}
+          ))}
         </div>
       </section>
     </main>
