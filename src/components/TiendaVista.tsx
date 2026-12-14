@@ -18,8 +18,10 @@ export function TiendaVista() {
   // Solo se muestran las pestañas que tienen alguna prenda a la venta.
   const tabs = colecciones.filter(c => items.some(i => i.st !== "so" && i.cols?.includes(c.id)));
   const activa = tabs.find(c => c.id === colec) ?? null;
+  const enColeccion = (i: { cols?: string[] }) => !!i.cols?.some(id => colecciones.some(c => c.id === id));
   const list = items
-    .filter(i => (!activa || i.cols?.includes(activa.id)) && (cat === "Todo" || i.c === cat) && (!size || i.s === size))
+    // Las prendas de una colección se ven solo en su pestaña, no en "Todo" (pedido de Sebas).
+    .filter(i => (activa ? i.cols?.includes(activa.id) : !enColeccion(i)) && (cat === "Todo" || i.c === cat) && (!size || i.s === size))
     .sort((a, b) => Number(a.st === "so") - Number(b.st === "so"));
   const filtered = cat !== "Todo" || !!size || !!activa;
   const n = list.filter(i => i.st !== "so").length;

@@ -6,8 +6,9 @@ import { useStore } from "./Store";
 // Destacadas en formato "vidriera": tarjetas con arco en carrusel. No depende del ángulo ni del encuadre de la foto.
 // Sin "prendas": las primeras disponibles. Con "prendas": las de una colección (inicio).
 export function Rack({ prendas, label = "Destacadas" }: { prendas?: Prenda[]; label?: string }) {
-  const { items, open } = useStore();
-  const picks = prendas ?? items.filter(i => i.st === "av").slice(0, 6);
+  const { items, colecciones, open } = useStore();
+  // Las destacadas no repiten prendas de colecciones: esas salen en su propio bloque.
+  const picks = prendas ?? items.filter(i => i.st === "av" && !i.cols?.some(id => colecciones.some(c => c.id === id))).slice(0, 6);
   return (
     <section className="rackband" aria-label={label}>
       <div className="hangers">

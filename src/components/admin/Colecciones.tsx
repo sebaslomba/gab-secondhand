@@ -51,7 +51,7 @@ export function Colecciones({ lista, filas, prendas, onCambio, onNueva }: {
     await listo(error ? "No se pudo guardar." : !c.en_inicio ? `“${c.nombre}” se ve en el inicio` : `“${c.nombre}” ya no sale en el inicio`, error ? "hold" : "");
   };
   const eliminar = async (c: Coleccion) => {
-    if (!window.confirm(`¿Eliminar la colección “${c.nombre}”? Las prendas no se borran: siguen en la tienda, solo sale la pestaña.`)) return;
+    if (!window.confirm(`¿Eliminar la colección “${c.nombre}”? Las prendas no se borran: vuelven a “Todo” en la tienda.`)) return;
     const { error } = await sb.from("colecciones").delete().eq("id", c.id);
     if (abierta === c.id) setAbierta(null);
     await listo(error ? "No se pudo eliminar." : `Eliminaste “${c.nombre}”`, error ? "hold" : "");
@@ -66,7 +66,7 @@ export function Colecciones({ lista, filas, prendas, onCambio, onNueva }: {
   return (
     <section className="panel colec-adm">
       <h2>Colecciones</h2>
-      <p className="colec-adm-intro">Son pestañas temáticas en la tienda, como “Prendas navideñas”. Una prenda puede estar en varias. Si la eliminás, las prendas siguen a la venta.</p>
+      <p className="colec-adm-intro">Son pestañas temáticas en la tienda, como “Prendas navideñas”. Las prendas de una colección se ven solo en su pestaña, no en “Todo”. Si eliminás la colección, sus prendas vuelven a “Todo”.</p>
       <form className="new-item colec-nueva" onSubmit={crear}>
         <label>Nueva colección
           <input value={nombre} onChange={e => setNombre(e.target.value)} maxLength={40} placeholder="Ej: Prendas navideñas" />
