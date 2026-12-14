@@ -849,3 +849,11 @@ html:has(.franja){overflow-anchor:none}
 .colec-chips button[aria-pressed="true"]{background:var(--fucsia);border-color:var(--fucsia);color:#fff}
 .colec-nueva-prenda{margin-top:12px}
 .colec-acc .cta.ghost{border:1.5px solid var(--line)}
+/* Que nada se salga de la tarjeta (carrusel del inicio y celulares angostos) */
+.hanger .card{min-width:0}
+.card .info{min-width:0}
+.card .top{min-width:0}
+.card .top .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .top .state{flex:none;white-space:nowrap}
+.info h3{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:400px){.card .info{padding:12px 12px 14px}.card .info h3{font-size:14px}.card .top .state{font-size:11px;gap:4px}.card .size-chip{padding:1px 6px;font-size:11px}}
