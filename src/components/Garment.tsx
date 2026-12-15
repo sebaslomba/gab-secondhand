@@ -17,12 +17,12 @@ export function Garment({ it, todas = false }: { it: Prenda; todas?: boolean }) 
     return (
       <div className="ph-galeria" aria-label={`Fotos de ${it.t}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {fotos.map((u, i) => <img key={u} src={fotoUrl(u, 1080)} srcSet={fotoSrcSet(u)} sizes="(min-width: 900px) 520px, 100vw" alt={`${it.t}, foto ${i + 1}`} loading={i ? "lazy" : "eager"} />)}
+        {fotos.map((u, i) => <img key={u} src={fotoUrl(u, 1200)} srcSet={fotoSrcSet(u)} sizes="(min-width: 900px) 600px, 100vw" alt={`${it.t}, foto ${i + 1}`} loading={i ? "lazy" : "eager"} />)}
         <span className="ph-cuenta">{fotos.length} fotos · deslizá</span>
       </div>
     );
   }
   // eslint-disable-next-line @next/next/no-img-element
-  if (fotos.length) return <img className="ph-img" src={fotoUrl(fotos[0])} srcSet={fotoSrcSet(fotos[0], 640)} sizes="(min-width: 700px) 300px, 50vw" alt={it.t} loading="lazy" decoding="async" />;
+  if (fotos.length) return <img className="ph-img" src={fotoUrl(fotos[0], 828)} srcSet={fotoSrcSet(fotos[0], 1080)} sizes="(min-width: 700px) 340px, 80vw" alt={it.t} loading="lazy" decoding="async" />;
   return <svg viewBox="0 0 200 240" fill={it.col} aria-hidden="true">{SHAPES[it.g]}</svg>;
 }
