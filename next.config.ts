@@ -35,6 +35,12 @@ const seguridad = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Fotos de Supabase optimizadas y guardadas por Vercel (ver src/lib/foto.ts). 31 días en caché.
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    formats: ["image/webp"],
+    minimumCacheTTL: 2678400,
+  },
   async headers() {
     return [{ source: "/:path*", headers: seguridad }];
   },

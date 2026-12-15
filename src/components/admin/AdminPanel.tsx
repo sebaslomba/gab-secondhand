@@ -15,6 +15,7 @@ import { Filters } from "@/components/Filters";
 import { Colecciones } from "@/components/admin/Colecciones";
 import { EditorFoto, type Ajustes } from "@/components/admin/EditorFoto";
 import { Direccion, Envios, PrendasPedido, quien, type PedidoEnvio } from "@/components/admin/Envios";
+import { fotoUrl } from "@/lib/foto";
 
 type FilaPrenda = {
   id: string; titulo: string; marca: string; talle: string; precio: number; categoria: string; condicion: string;
@@ -524,7 +525,7 @@ function PrendaForm({ filas, colecciones, inicialCols, prenda, onListo, onCancel
           {fotos.map((u, i) => (
             <div key={u} className={`fotos-item${i === 0 ? " portada" : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={u} alt={`Foto ${i + 1}`} onClick={() => setEditando(i)} />
+              <img src={fotoUrl(u, 384)} alt={`Foto ${i + 1}`} onClick={() => setEditando(i)} />
               <button type="button" className="fotos-editar" aria-label={`Editar foto ${i + 1}`} title="Editar foto" onClick={() => setEditando(i)}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
               </button>

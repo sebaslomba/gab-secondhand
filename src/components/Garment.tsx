@@ -1,4 +1,5 @@
 import type { Prenda } from "@/lib/data";
+import { fotoUrl, fotoSrcSet } from "@/lib/foto";
 
 const SHAPES: Record<Prenda["g"], React.ReactNode> = {
   tee: <path d="M62 38 86 28q14 16 28 0l24 10 36 36-20 22-14-10v124H60V86L46 96 26 74Z" />,
@@ -16,12 +17,12 @@ export function Garment({ it, todas = false }: { it: Prenda; todas?: boolean }) 
     return (
       <div className="ph-galeria" aria-label={`Fotos de ${it.t}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {fotos.map((u, i) => <img key={u} src={u} alt={`${it.t}, foto ${i + 1}`} loading={i ? "lazy" : "eager"} />)}
+        {fotos.map((u, i) => <img key={u} src={fotoUrl(u, 1080)} srcSet={fotoSrcSet(u)} sizes="(min-width: 900px) 520px, 100vw" alt={`${it.t}, foto ${i + 1}`} loading={i ? "lazy" : "eager"} />)}
         <span className="ph-cuenta">{fotos.length} fotos · deslizá</span>
       </div>
     );
   }
   // eslint-disable-next-line @next/next/no-img-element
-  if (fotos.length) return <img className="ph-img" src={fotos[0]} alt={it.t} loading="lazy" decoding="async" />;
+  if (fotos.length) return <img className="ph-img" src={fotoUrl(fotos[0])} srcSet={fotoSrcSet(fotos[0], 640)} sizes="(min-width: 700px) 300px, 50vw" alt={it.t} loading="lazy" decoding="async" />;
   return <svg viewBox="0 0 200 240" fill={it.col} aria-hidden="true">{SHAPES[it.g]}</svg>;
 }
