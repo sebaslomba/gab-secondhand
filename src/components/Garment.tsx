@@ -23,6 +23,9 @@ export function Garment({ it, todas = false }: { it: Prenda; todas?: boolean }) 
     );
   }
   // eslint-disable-next-line @next/next/no-img-element
+  // En la ficha (todas) la foto se ve grande: se pide hasta el original (1200 px).
+  if (fotos.length && todas) return <img className="ph-img" src={fotoUrl(fotos[0], 1200)} srcSet={fotoSrcSet(fotos[0])} sizes="(min-width: 900px) 600px, 100vw" alt={it.t} decoding="async" />;
+  // eslint-disable-next-line @next/next/no-img-element
   if (fotos.length) return <img className="ph-img" src={fotoUrl(fotos[0], 828)} srcSet={fotoSrcSet(fotos[0], 1080)} sizes="(min-width: 700px) 340px, 80vw" alt={it.t} loading="lazy" decoding="async" />;
   return <svg viewBox="0 0 200 240" fill={it.col} aria-hidden="true">{SHAPES[it.g]}</svg>;
 }
