@@ -252,6 +252,20 @@ html:has(.franja){overflow-anchor:none}
 .s-foot{display:flex;gap:10px;padding:12px max(20px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
 .s-foot .cta,.s-foot .cta.ghost{margin-top:0}
 .s-foot .ghost{flex:0 0 34%}
+/* Ficha: X arriba a la derecha, carrito chico con + y botón Pagar */
+.s-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(23,21,22,.08);background:rgba(250,247,244,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;color:var(--espresso);cursor:pointer;box-shadow:0 4px 14px -6px rgba(23,21,22,.35);transition:transform .2s var(--ios),background .2s}
+.s-close:hover{background:var(--petal)}
+.s-close:active{transform:scale(.92)}
+.s-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media (max-width:759px){.s-close{top:10px;right:10px;width:34px;height:34px}.sheet:not(.cart):not(.ed) .s-grid{margin-top:16px}}
+.cart-add{position:relative;flex:0 0 56px;height:56px;border-radius:16px;border:1.5px solid var(--fucsia);background:transparent;color:var(--fucsia);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ios),background .2s}
+.cart-add:hover{background:var(--petal)}
+.cart-add:active{transform:scale(.94)}
+.cart-add>svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cart-add i{position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--fucsia);display:grid;place-items:center;box-shadow:0 0 0 2px var(--ivory)}
+.cart-add i svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cart-add.in{background:var(--petal)}
+.s-foot .cta.pay{flex:1;font-size:18px;font-weight:700;letter-spacing:.01em;box-shadow:0 12px 28px -14px rgba(222,62,123,.9)}
 .grabber{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
 @media (min-width:760px){
   .sheet{left:50%;top:50%;bottom:auto;right:auto;width:min(900px,92vw);max-width:none;max-height:min(90dvh,780px);border-radius:30px;transform:translate(-50%,-47%) scale(.96);opacity:0}

@@ -43,12 +43,22 @@ export function ProductSheet() {
     toast(`${shown.t} se sumó a tu carrito.`);
   };
 
+  // Pagar: suma la prenda (si no estaba) y abre el carrito para mandar el pedido.
+  const pagar = () => {
+    if (!shown) return;
+    if (!added) addToCart(shown.id);
+    openCart();
+  };
+
   return (
     <>
       <div className={`scrim${isOpen ? " open" : ""}`} onClick={close} />
       <div className={`sheet${isOpen ? " open" : ""}`} role="dialog" aria-modal="true" aria-labelledby="s-title" aria-hidden={!isOpen} inert={!isOpen}>
         {shown && (
           <>
+            <button type="button" className="s-close" onClick={close} aria-label="Cerrar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
             <div className="s-body">
               <div className="grabber" />
               <div className="s-grid">
@@ -78,16 +88,27 @@ export function ProductSheet() {
               </div>
             </div>
             <div className="s-foot">
-              <button className="cta ghost" onClick={close}>Cerrar</button>
-              <span style={{ flex: 1 }}>
-                {added && (mine || shown.st === "av") ? (
-                  <button className="cta" onClick={openCart}>Ver carrito</button>
-                ) : shown.st === "av" ? (
-                  <button className="cta" onClick={agregar}>Agregar al carrito</button>
-                ) : (
-                  <button className="cta" disabled>{shown.st === "ho" ? "Reservada" : "Ya se vendió"}</button>
-                )}
-              </span>
+              {mine || shown.st === "av" ? (
+                <>
+                  <button
+                    type="button"
+                    className={`cart-add${added ? " in" : ""}`}
+                    onClick={added ? openCart : agregar}
+                    aria-label={added ? "Ver carrito" : "Agregar al carrito"}
+                    title={added ? "Ya está en tu carrito" : "Agregar al carrito"}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20 8H6.2" /><circle cx="9.5" cy="19.5" r="1.3" /><circle cx="17" cy="19.5" r="1.3" /></svg>
+                    <i aria-hidden="true">{added ? (
+                      <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" /></svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" /></svg>
+                    )}</i>
+                  </button>
+                  <button type="button" className="cta pay" onClick={pagar}>Pagar</button>
+                </>
+              ) : (
+                <button className="cta" disabled>{shown.st === "ho" ? "Reservada" : "Ya se vendió"}</button>
+              )}
             </div>
           </>
         )}
