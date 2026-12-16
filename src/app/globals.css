@@ -507,7 +507,7 @@ html:has(.franja){overflow-anchor:none}
   .adm{grid-template-columns:280px minmax(0,1fr);align-items:start}
   .adm-nav{position:sticky;top:96px}
 }
-@media (max-width:899px){
+@media (max-width:759px){
   .adm.in .adm-nav{display:none}
   .adm:not(.in) .adm-main{display:none}
   .adm-back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;font:inherit;font-weight:600;color:var(--petal-ink);padding:4px 0 14px;cursor:pointer}
@@ -516,7 +516,7 @@ html:has(.franja){overflow-anchor:none}
 }
 .row.row-btn{grid-template-columns:52px minmax(0,1fr) auto}
 @media (max-width:640px){.row.row-btn{grid-template-columns:44px minmax(0,1fr) auto}}
-@media (max-width:899px){.adm:not(.in) .adm-nav li button[aria-current]{background:none}}
+@media (max-width:759px){.adm:not(.in) .adm-nav li button[aria-current]{background:none}}
 /* Selectores con la misma estética que los campos de texto, con flecha para saber que se despliegan */
 .new-item select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233E2723' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
 /* Panel > Prendas: buscador, filtros y galería compacta */
@@ -709,7 +709,7 @@ html:has(.franja){overflow-anchor:none}
 .env>.kpis{animation:pane-in .42s var(--ios) both}
 .env>.env-tabs{animation:pane-in .42s .05s var(--ios) both}
 .env-vista{animation:pane-in .36s .08s var(--ios) both}
-@media (max-width:899px){.adm:not(.in) .adm-nav{animation:pane-in .36s var(--ios) both}}
+@media (max-width:759px){.adm:not(.in) .adm-nav{animation:pane-in .36s var(--ios) both}}
 
 /* Envíos: estado de cada pedido (un toque para cambiarlo) */
 .env-card{cursor:default;padding:0;gap:0}
@@ -871,3 +871,21 @@ html:has(.franja){overflow-anchor:none}
 .card .top .state{flex:none;white-space:nowrap}
 .info h3{overflow-wrap:break-word;hyphens:auto}
 @media (max-width:400px){.card .info{padding:12px 12px 14px}.card .info h3{font-size:14px}.card .top .state{font-size:11px;gap:4px}.card .size-chip{padding:1px 6px;font-size:11px}}
+
+/* Ficha en celular: todo entra en una pantalla (foto más baja, datos en una línea, compartir como ícono). */
+.s-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.s-head .share-btn{margin-top:0;flex:none;width:40px;height:40px;padding:0;justify-content:center}
+.s-head .share-btn svg{width:18px;height:18px}
+.facts{gap:0;margin:6px 0 2px;color:var(--muted);font-size:14px}
+.facts span{background:none;padding:0;font-size:14px;border-radius:0}
+.facts span+span::before{content:"·";margin:0 7px}
+p.s-desc{margin:14px 0 0;padding-top:12px;font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+@media (max-width:759px){
+  .sheet:not(.cart){background:rgba(250,247,244,.97)}
+  .s-photo{width:min(100%,calc(42dvh * .75))}
+  .s-grid{gap:14px}
+  .sheet h3{font-size:22px;line-height:1.15}
+  .sheet .price{font-size:34px}
+  .s-foot .cta.pay,.cart-add{height:52px}
+  .cart-add{flex-basis:52px}
+}

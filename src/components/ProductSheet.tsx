@@ -68,15 +68,16 @@ export function ProductSheet() {
                   <span className="talle">{shown.s}</span>
                 </div>
                 <div className="s-info">
-                  <h3 id="s-title">{shown.t}</h3>
+                  <div className="s-head">
+                    <h3 id="s-title">{shown.t}</h3>
+                    <button type="button" className="share-btn" onClick={compartir} aria-label="Compartir" title="Compartir">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+                    </button>
+                  </div>
                   <div className="facts">{shown.b && <span>{shown.b}</span>}<span>Talle {shown.s}</span><span>{shown.cond}</span><span>{shown.id}</span></div>
                   <div className="price"><small>Gs.</small>{gs(shown.p)}{enOferta(shown) && <s className="was">{gs(shown.pa!)}</s>}</div>
-                  <button type="button" className="share-btn" onClick={compartir}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
-                    Compartir
-                  </button>
                   {shown.desc && (
-                    <div className="s-desc"><h4>Descripción</h4><p>{shown.desc}</p></div>
+                    <p className="s-desc">{shown.desc}</p>
                   )}
                   {shown.st === "ho" && !mine && (
                     <p className="demo-note" style={{ textAlign: "left" }}>Otra persona la reservó. Si no se confirma el pago, vuelve a estar disponible.</p>
