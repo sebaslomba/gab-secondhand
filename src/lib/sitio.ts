@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 
 // Dirección pública de la tienda, para los links que se comparten, el sitemap y Google.
-// Si algún día hay dominio propio, se carga en NEXT_PUBLIC_SITE_URL y listo.
-export const SITIO = process.env.NEXT_PUBLIC_SITE_URL
-  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://gab-secondhand.vercel.app");
+export const SITIO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.gabsecondhand.com";
 
 export const NOMBRE = "Gab Secondhand";
 export const DESCRIPCION = "Ropa de segunda mano de la mejor calidad, con envíos seguros en Asunción y todo Paraguay. Cada prenda es única.";

@@ -42,6 +42,15 @@ const nextConfig: NextConfig = {
     qualities: [90],
     minimumCacheTTL: 2678400,
   },
+  // Las direcciones viejas de Vercel mandan a la principal, así Google muestra gabsecondhand.com.
+  async redirects() {
+    return ["gab-secondhand.vercel.app", "gab-secondhand-sebaslombas-projects.vercel.app"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://www.gabsecondhand.com/:path*",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: seguridad }];
   },
