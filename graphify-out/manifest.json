@@ -1,0 +1,362 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1797475126.3314636,
+    "seen": 1797476966.242451,
+    "ast_hash": "d682a23bee5a05c0d27cb55b6c57bf3d",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1797474688.5092463,
+    "seen": 1797476966.2424576,
+    "ast_hash": "b5d7df09a0c46f49dc0840132dfff1ed",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1797474688.5092463,
+    "seen": 1797476966.2424607,
+    "ast_hash": "ff94e4dfd80cf23ba48b865a57271d90",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1797474688.5092463,
+    "seen": 1797476966.2424622,
+    "ast_hash": "19fd346d43b965d95382baec219333b5",
+    "semantic_hash": ""
+  },
+  "src/app/admin/layout.tsx": {
+    "mtime": 1797474688.5106833,
+    "seen": 1797476966.2424636,
+    "ast_hash": "4ef1b539466df68e5be09014d382fc64",
+    "semantic_hash": ""
+  },
+  "src/app/admin/page.tsx": {
+    "mtime": 1797474688.5107136,
+    "seen": 1797476966.2424645,
+    "ast_hash": "4dcd8754aabb9b9e0b1d03c95490c4ce",
+    "semantic_hash": ""
+  },
+  "src/app/api/catalogo/route.ts": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.2424657,
+    "ast_hash": "9747ce7acf67481c92af08af45e98b26",
+    "semantic_hash": ""
+  },
+  "src/app/api/reservar/route.ts": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.2424672,
+    "ast_hash": "53d30b2f1260e48dca5d1689c5cfad3e",
+    "semantic_hash": ""
+  },
+  "src/app/error.tsx": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.242468,
+    "ast_hash": "c61556aecc031dcd470c0e182a5d758d",
+    "semantic_hash": ""
+  },
+  "src/app/globals.css": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.242469,
+    "ast_hash": "42056d1ee6075f4e72b2eb3419b64c15",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.24247,
+    "ast_hash": "75a5dd182e95bfc6201d79c3dc786b9d",
+    "semantic_hash": ""
+  },
+  "src/app/not-found.tsx": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.2424715,
+    "ast_hash": "eebeeb43261c54494227c94def9490f6",
+    "semantic_hash": ""
+  },
+  "src/app/page.tsx": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.2424724,
+    "ast_hash": "37b7ba10ea714c216b7f398b2d7467cf",
+    "semantic_hash": ""
+  },
+  "src/app/politicas/page.tsx": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.2424738,
+    "ast_hash": "c1a96a45d863abde742c12c4b44ac05a",
+    "semantic_hash": ""
+  },
+  "src/app/prenda/[id]/page.tsx": {
+    "mtime": 1797474688.51107,
+    "seen": 1797476966.2424748,
+    "ast_hash": "7dc85e991336d67ca8db8530185f5c8c",
+    "semantic_hash": ""
+  },
+  "src/app/robots.ts": {
+    "mtime": 1797474688.51107,
+    "seen": 1797476966.2424757,
+    "ast_hash": "40ca9847c6f707ea3811c78a6e163c61",
+    "semantic_hash": ""
+  },
+  "src/app/sitemap.ts": {
+    "mtime": 1797474688.51107,
+    "seen": 1797476966.242477,
+    "ast_hash": "e21ed6012b3584e9cfd0668905f10598",
+    "semantic_hash": ""
+  },
+  "src/app/tienda/page.tsx": {
+    "mtime": 1797474688.51107,
+    "seen": 1797476966.2424781,
+    "ast_hash": "c420fbc7b3ac8e529352a7302f6c1f93",
+    "semantic_hash": ""
+  },
+  "src/components/AbrirPrenda.tsx": {
+    "mtime": 1797474688.51107,
+    "seen": 1797476966.242479,
+    "ast_hash": "6748ffb56b7b94fdd4cf8deb776b0a75",
+    "semantic_hash": ""
+  },
+  "src/components/BackToTop.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.24248,
+    "ast_hash": "1cee986be054d57c70236c0cbf4cd5af",
+    "semantic_hash": ""
+  },
+  "src/components/CartSheet.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424812,
+    "ast_hash": "b7be2c801ec2f29641c41f4b12951958",
+    "semantic_hash": ""
+  },
+  "src/components/ColeccionesInicio.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424822,
+    "ast_hash": "ae51414e1a7a23e3d910dace48c61907",
+    "semantic_hash": ""
+  },
+  "src/components/Estadisticas.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424834,
+    "ast_hash": "95325a02b3e1372a8898d9750663cb89",
+    "semantic_hash": ""
+  },
+  "src/components/Filters.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424846,
+    "ast_hash": "e83f26db646fbcea8466d46cf8e362aa",
+    "semantic_hash": ""
+  },
+  "src/components/Footer.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424858,
+    "ast_hash": "17f02b5759c6c7f3a965d1bc8bc1ab96",
+    "semantic_hash": ""
+  },
+  "src/components/Garment.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424867,
+    "ast_hash": "b2e105f5659c0a1fae0421b77253fad4",
+    "semantic_hash": ""
+  },
+  "src/components/Icons.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.242488,
+    "ast_hash": "7a5e4ee265a85455f5a30bb1419f294c",
+    "semantic_hash": ""
+  },
+  "src/components/Nav.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424889,
+    "ast_hash": "98b01f27feedc35c07c9e2b79c39f853",
+    "semantic_hash": ""
+  },
+  "src/components/ProductCard.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424898,
+    "ast_hash": "c161d38562de0a0b2111afd4693b42b8",
+    "semantic_hash": ""
+  },
+  "src/components/ProductSheet.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424908,
+    "ast_hash": "2557474987425601e641bc24e994566b",
+    "semantic_hash": ""
+  },
+  "src/components/Rack.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.242492,
+    "ast_hash": "ce6bacbaa232f3a18c1587f76e4460fc",
+    "semantic_hash": ""
+  },
+  "src/components/Segmented.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.242493,
+    "ast_hash": "d3641e1499b40a1f3eaec259cb4a4d68",
+    "semantic_hash": ""
+  },
+  "src/components/Store.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424939,
+    "ast_hash": "83511d5f54ab30fd8bacd055b289b939",
+    "semantic_hash": ""
+  },
+  "src/components/TiendaVista.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.242495,
+    "ast_hash": "71962fde4a93c8bb7622b75a61857451",
+    "semantic_hash": ""
+  },
+  "src/components/Toast.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.242496,
+    "ast_hash": "42535be0e9e06025b45c4ad760598855",
+    "semantic_hash": ""
+  },
+  "src/components/WhatsAppFab.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.242497,
+    "ast_hash": "79be426c0e8750465811dd41bea4fd1b",
+    "semantic_hash": ""
+  },
+  "src/components/admin/AdminDemo.tsx": {
+    "mtime": 1797474688.5111651,
+    "seen": 1797476966.2424982,
+    "ast_hash": "6da513cbab584cc5ca4c4959d2f60d8b",
+    "semantic_hash": ""
+  },
+  "src/components/admin/AdminPanel.tsx": {
+    "mtime": 1797474688.5115337,
+    "seen": 1797476966.242499,
+    "ast_hash": "e13039059b297455630259be3f12f583",
+    "semantic_hash": ""
+  },
+  "src/components/admin/Colecciones.tsx": {
+    "mtime": 1797474688.5115337,
+    "seen": 1797476966.2425,
+    "ast_hash": "872f72d462dbd70c95818d4fb6753b37",
+    "semantic_hash": ""
+  },
+  "src/components/admin/EditorFoto.tsx": {
+    "mtime": 1797474688.5115337,
+    "seen": 1797476966.242501,
+    "ast_hash": "54a3902857d0949effd5d81d7dd7dd0b",
+    "semantic_hash": ""
+  },
+  "src/components/admin/Envios.tsx": {
+    "mtime": 1797474688.5115337,
+    "seen": 1797476966.2425022,
+    "ast_hash": "2cd212bc1c7a4121feecb8c669bbe2cd",
+    "semantic_hash": ""
+  },
+  "src/lib/catalogo.ts": {
+    "mtime": 1797474688.5115337,
+    "seen": 1797476966.2425034,
+    "ast_hash": "3e5c4c6012857404a04ed531b0321b69",
+    "semantic_hash": ""
+  },
+  "src/lib/data.ts": {
+    "mtime": 1797474688.5119522,
+    "seen": 1797476966.2425044,
+    "ast_hash": "d4e6822b6b5bdcc8e99471892342776e",
+    "semantic_hash": ""
+  },
+  "src/lib/db.ts": {
+    "mtime": 1797474688.5119522,
+    "seen": 1797476966.2425065,
+    "ast_hash": "0e21bedd3b7abca06a2960fee3bcc23c",
+    "semantic_hash": ""
+  },
+  "src/lib/foto.ts": {
+    "mtime": 1797474688.5119522,
+    "seen": 1797476966.2425075,
+    "ast_hash": "1d4ab39e27a047ec8b87f2926467a27c",
+    "semantic_hash": ""
+  },
+  "src/lib/politicas.ts": {
+    "mtime": 1797474688.5119522,
+    "seen": 1797476966.2425086,
+    "ast_hash": "154c9bd409884343b688265d8efbc86b",
+    "semantic_hash": ""
+  },
+  "src/lib/sitio.ts": {
+    "mtime": 1797474688.5119522,
+    "seen": 1797476966.2425096,
+    "ast_hash": "6b1a759f16fb56042c0ff53e0b465817",
+    "semantic_hash": ""
+  },
+  "src/lib/supabase.ts": {
+    "mtime": 1797474688.5119522,
+    "seen": 1797476966.2425106,
+    "ast_hash": "8aefdb644d4abf6c21423a92bde0750b",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1797474688.5121188,
+    "seen": 1797476966.2425115,
+    "ast_hash": "77cde76abc2f77404a39eb82c83f93f2",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1797474688.5121188,
+    "seen": 1797476966.2425127,
+    "ast_hash": "67b900a3d5314571705bdf7bfa47fc6c",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797474705.9292495,
+    "seen": 1797476966.2425137,
+    "ast_hash": "72d5887ba200e9885098d0380bb33c06",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797474688.5092463,
+    "seen": 1797476966.2425144,
+    "ast_hash": "bdb9358f2edb74436fc65d1ae2e60915",
+    "semantic_hash": ""
+  },
+  "public/google273e5370cd73fe3c.html": {
+    "mtime": 1797474688.5102375,
+    "seen": 1797476966.2425156,
+    "ast_hash": "5e6278248195d9b1f33bb6d0d39133c0",
+    "semantic_hash": ""
+  },
+  "supabase/README.md": {
+    "mtime": 1797474688.5119522,
+    "seen": 1797476966.2425165,
+    "ast_hash": "664efbabd5271d9c10b3080277b9514c",
+    "semantic_hash": ""
+  },
+  "public/icono-g.png": {
+    "mtime": 1797474688.5102375,
+    "seen": 1797476966.2425177,
+    "ast_hash": "a06a43e3c597eef9c6b0def46759fac2",
+    "semantic_hash": ""
+  },
+  "public/logo.png": {
+    "mtime": 1797474688.5102375,
+    "seen": 1797476966.242519,
+    "ast_hash": "7250a59b6a60b310fc89abfa50f42246",
+    "semantic_hash": ""
+  },
+  "public/marca.png": {
+    "mtime": 1797474688.5102375,
+    "seen": 1797476966.2425199,
+    "ast_hash": "f989ca286e00de91042efda08ca2c5c7",
+    "semantic_hash": ""
+  },
+  "public/og.jpg": {
+    "mtime": 1797474688.5102375,
+    "seen": 1797476966.2425208,
+    "ast_hash": "55916653a2fe209a815ad4428e75d85c",
+    "semantic_hash": ""
+  },
+  "src/app/apple-icon.png": {
+    "mtime": 1797474688.5107358,
+    "seen": 1797476966.2425218,
+    "ast_hash": "86ebcf598b09ebd920c3d2344a7f9e40",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1797474688.5092463,
+    "seen": 1797476966.2425232,
+    "ast_hash": "cc165150a5698af05011543356368ac3",
+    "semantic_hash": ""
+  }
+}

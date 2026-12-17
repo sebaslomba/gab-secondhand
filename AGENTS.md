@@ -25,3 +25,4 @@ Rules:
 # graphify
 - **graphify** (`.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+- graphify-out/ is committed so web sessions start with the graph. When you commit code changes, run `graphify update .` first and commit graphify-out/ in the same commit (never graphify-out/cache/).
